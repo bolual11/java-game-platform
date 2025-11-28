@@ -1,5 +1,7 @@
 package gameplatform.profile_and_authentication;
 
+import matchmaking.GameType;
+
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,7 +18,7 @@ public class UserProfile {
     private int totalGamesPlayed;
     private int totalWins;
     private int totalLosses;
-    private final Map<String, GameStats> gameStatsMap;
+    private final Map<GameType, GameStats> gameStatsMap;
     private final LocalDateTime profileCreatedAt;
     private boolean isPublic;
 
@@ -67,7 +69,7 @@ public class UserProfile {
     *  Records a win for a specific game type
     *  Updates overall stats and game-specific stats
     * */
-    public void recordWin(String gameType){
+    public void recordWin(GameType gameType){
         this.totalWins += 1;
         this.totalGamesPlayed += 1;
         getOrCreateGameStats(gameType).recordWin();
@@ -77,7 +79,7 @@ public class UserProfile {
      *  Records a loss for a specific game type
      *  Updates overall stats and game-specific stats
      * */
-    public void recordLoss(String gameType){
+    public void recordLoss(GameType gameType){
         this.totalLosses += 1;
         this.totalGamesPlayed += 1;
         getOrCreateGameStats(gameType).recordLoss();
@@ -87,7 +89,7 @@ public class UserProfile {
      *  Records a draw for a specific game type
      *  Updates overall stats and game-specific stats
      * */
-    public void recordDraw(String gameType){
+    public void recordDraw(GameType gameType){
         this.totalGamesPlayed += 1;
         getOrCreateGameStats(gameType).recordDraw();
     }
@@ -95,37 +97,36 @@ public class UserProfile {
     /*
     *  Gets or creates game stats for a specific game type
     * */
-    private GameStats getOrCreateGameStats(String gameType) {
-        if (gameType == null || gameType.trim().isEmpty()) {
+    private GameStats getOrCreateGameStats(GameType gameType) {
+        if (gameType == null) {
             throw new IllegalArgumentException("Game type cannot be null or empty");
         }
 
-        String key = gameType.trim().toUpperCase();
-        return gameStatsMap.computeIfAbsent(key, k -> new GameStats(gameType));
+        return gameStatsMap.computeIfAbsent(gameType, k -> new GameStats(gameType));
     }
 
     /*
     *  Gets stats for a specific game type
     * */
-    public GameStats getGameStats(String gameType){
+    public GameStats getGameStats(GameType gameType){
         if (gameType == null) {
             return null;
         }
 
-        return gameStatsMap.get(gameType.trim().toUpperCase());
+        return gameStatsMap.get(gameType);
     }
 
     /*
     *  Gets all game types the user has played
     * */
-    public Map<String, GameStats> getAllGameStats() {
+    public Map<GameType, GameStats> getAllGameStats() {
         return new HashMap<>(gameStatsMap);
     }
 
     /*
     *  Checks if user has played a specific game type
     * */
-    public boolean hasPlayedGame(String gameType) {
+    public boolean hasPlayedGame(GameType gameType) {
         GameStats stats = getGameStats(gameType);
         return stats != null && stats.getGamesPlayed() > 0;
     }

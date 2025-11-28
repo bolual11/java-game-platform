@@ -1,5 +1,7 @@
 package gameplatform.profile_and_authentication;
 
+import matchmaking.GameType;
+
 import java.time.LocalDateTime;
 
 /*
@@ -7,7 +9,7 @@ import java.time.LocalDateTime;
 *  Each user has multiple GameStats objects (one per game)
 * */
 public class GameStats {
-    private final String gameType;
+    private final GameType gameType;
     private int gamesPlayed;
     private int wins;
     private int losses;
@@ -19,12 +21,12 @@ public class GameStats {
     /*
     *  Creates new game stats for a specific game type
     * */
-    public GameStats(String gameType) {
-        if (gameType == null || gameType.trim().isEmpty()) {
+    public GameStats(GameType gameType) {
+        if (gameType == null) {
             throw new IllegalArgumentException("Game type cannot be null or empty");
         }
 
-        this.gameType = gameType.trim();
+        this.gameType = gameType;
         this.gamesPlayed = 0;
         this.wins = 0;
         this.losses = 0;
@@ -70,7 +72,7 @@ public class GameStats {
         return (wins * 100.0) / gamesPlayed;
     }
 
-    public String getGameType() {
+    public GameType getGameType() {
         return gameType;
     }
 
