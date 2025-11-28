@@ -1,4 +1,6 @@
 package gui;
+import gameplatform.profile_and_authentication.User;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -53,8 +55,17 @@ public class myFrame extends JFrame implements ActionListener {
             // Create and show a new window
             JFrame newWindow = new JFrame("Create Account");
             newWindow.setSize(400, 400);
-            newWindow.setLayout(new FlowLayout());
-            newWindow.add(new JLabel("Hello! This is a new window."));
+            newWindow.setLayout(null);
+            JLabel register = new JLabel("Register your Account ");
+            register.setBounds(145, 10, 150, 30);
+            newWindow.add(register);
+            JLabel usernameLabel = new JLabel("Username: ");
+            usernameLabel.setBounds(20, 100, 100, 30);
+            newWindow.add(usernameLabel);
+
+            JTextField userField = new JTextField();
+            userField.setBounds(90, 100, 200, 30);
+            newWindow.add(userField);
             newWindow.setVisible(true);
 
         });
