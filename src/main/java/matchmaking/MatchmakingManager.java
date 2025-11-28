@@ -37,7 +37,7 @@ public class MatchmakingManager implements QueueSizeListener{
     }
 
     // Updates the current matchmaking strategy
-    public synchronized void setStrategy(MatchMakerStrategy strategy) {
+    public void setStrategy(MatchMakerStrategy strategy) {
         this.strategy = strategy;
     }
 
@@ -79,5 +79,23 @@ public class MatchmakingManager implements QueueSizeListener{
             return Optional.empty();
         }
         return Optional.of(new Match(gameType, chosen));
+    }
+
+    /*
+     * Adds the user to queue and then attempts to form a match
+     * A returned match is not guaranteed
+     */
+    public Optional<Match> joinAndMatch(UserProfile user){
+        boolean added = queue.enqueue(user);
+
+        if(!added){
+            return Optional.empty();
+        }
+        return findMatchNow();
+    }
+
+    // Allows a user to leave the queue (quit matchmaking)
+    public boolean leave(UserProfile user){
+        return queue.remove(user);
     }
 }

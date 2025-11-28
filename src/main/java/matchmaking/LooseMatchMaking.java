@@ -21,20 +21,28 @@ public class LooseMatchMaking implements MatchMakerStrategy {
     @Override
     public Optional<List<UserProfile>> pickPlayersForMatch(List<UserProfile> queuedSnapshot) {
 
-        if (queuedSnapshot.isEmpty()) {
+        int size = queuedSnapshot.size();
+        if(size<2)
             return Optional.empty();
+        
+        for(int i = 0; i < size - 1; i++) {
+            UserProfile p1 = queuedSnapshot.get(i);
+            
+            for(int j = i + 1; j < size; j++) {
+                UserProfile p2 = queuedSnapshot.get(j);
+                
+                if(isCompatible(p1,p2)){
+                    return Optional.of(List.of(p1,p2));
+                }
+            }
         }
+        return Optional.empty();
+    }
 
-        UserProfile target = queuedSnapshot.getFirst();
-        int targetRating = target.getGameStats(gameType).getSkillRating();
-
-        return queuedSnapshot.stream()
-                .skip(1)
-                .filter(other ->{
-                    int otherRating = other.getGameStats(gameType).getSkillRating();
-                    return Math.abs(targetRating - otherRating) <= RATING_DIFF;
-                })
-                .findFirst()
-                .map(partner -> List.of(target, partner));
+    private boolean isCompatible(UserProfile a, UserProfile b){
+        int aRating = a.getGameStats(gameType).getSkillRating();
+        int bRating = b.getGameStats(gameType).getSkillRating();
+        int diff = Math.abs(aRating - bRating);
+        return diff <= RATING_DIFF;
     }
 }
