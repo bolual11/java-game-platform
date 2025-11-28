@@ -1,5 +1,12 @@
+import gameplatform.profile_and_authentication.User;
+import gui.myFrame;
+
+import javax.swing.JFrame;
+
 public class Main {
     public static void main(String[] args) {
+        myFrame frame = new myFrame();
+
 
     }
 }
