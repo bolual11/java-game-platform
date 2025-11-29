@@ -1,5 +1,7 @@
 package gui;
 
+import gameplatform.profile_and_authentication.User;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -55,6 +57,7 @@ public class myFrame extends JFrame implements ActionListener {
             JFrame newWindow = new JFrame("Create Account");
             newWindow.setSize(400, 400);
             newWindow.setLayout(null);
+
             JLabel register = new JLabel("Register your Account ");
             register.setBounds(145, 10, 150, 30);
             newWindow.add(register);
@@ -82,6 +85,32 @@ public class myFrame extends JFrame implements ActionListener {
             emailField.setBounds(90, 160, 200, 30);
             newWindow.add(emailField);
 
+            JLabel messageLabel = new JLabel("");
+            messageLabel.setBounds(90, 190, 300, 30);
+            messageLabel.setForeground(Color.BLACK); // you can change color
+            newWindow.add(messageLabel);
+
+            JButton registerButton = new JButton("Register Account");
+            registerButton.setBounds(90, 230, 200, 30);
+            registerButton.setPreferredSize(new Dimension(200, 30));
+            registerButton.addActionListener(this);
+            newWindow.add(registerButton);
+            registerButton.addActionListener(event -> {
+                String username = userField.getText();
+                String password = setPasswordField.getText();
+                String email = emailField.getText();
+                try {
+                    User user = new User(username, password, email);
+                    messageLabel.setText("Account created successfully!");
+
+                } catch (IllegalArgumentException ex) {
+
+                    // If an exception is thrown -> show the error message
+                    messageLabel.setForeground(Color.RED);
+                    messageLabel.setText(ex.getMessage());
+                }
+
+                    });
 
             newWindow.setVisible(true);
 
@@ -92,7 +121,6 @@ public class myFrame extends JFrame implements ActionListener {
 
         });
 
-        this.pack();
         this.setVisible(true);
 }
 
