@@ -1,5 +1,4 @@
 package gui;
-import gameplatform.profile_and_authentication.User;
 
 import javax.swing.*;
 import java.awt.*;
@@ -66,7 +65,30 @@ public class myFrame extends JFrame implements ActionListener {
             JTextField userField = new JTextField();
             userField.setBounds(90, 100, 200, 30);
             newWindow.add(userField);
+
+            JLabel setPasswordLabel = new JLabel("Password: ");
+            setPasswordLabel.setBounds(20, 130, 100, 30);
+            newWindow.add(setPasswordLabel);
+
+            JTextField setPasswordField = new JTextField();
+            setPasswordField.setBounds(90, 130, 200, 30);
+            newWindow.add(setPasswordField);
+
+            JLabel emailLabel = new JLabel("Email: ");
+            emailLabel.setBounds(20, 160, 100, 30);
+            newWindow.add(emailLabel);
+
+            JTextField emailField = new JTextField();
+            emailField.setBounds(90, 160, 200, 30);
+            newWindow.add(emailField);
+
+
             newWindow.setVisible(true);
+
+
+
+
+
 
         });
 
