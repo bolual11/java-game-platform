@@ -24,5 +24,51 @@ public class LeaderboardPanel extends JPanel {
         top.add(refresh);
         add(top, BorderLayout.NORTH);
 
+        table.setModel(new LeaderboardModel(List.of()));
+        add(new JScrollPane(table), BorderLayout.CENTER);
 
+        message.setForeground(new Color(160, 0, 0));
+        add(message, BorderLayout.SOUTH);
+
+        refresh.addActionListener(e -> {
+            try {
+                String filter = (String) gameFilter.getSelectedItem();
+                List<Row> rows = loader.get();           // get all rows from service
+                if (!"All".equals(filter)) {
+                    rows = rows.stream().filter(r -> filter.equals(r.gameType)).toList();
+                }
+                if (rows.isEmpty()) {
+                    message.setText("Leaderboard will update when games are completed.");
+                } else {
+                    message.setText(" ");
+                }
+                table.setModel(new LeaderboardModel(rows));
+            } catch (Exception ex) {
+                message.setText("Unable to load leaderboard. Please try again later.");
+            }
+        });
+    }
+
+    /* --- data model --- */
+    public record Row(int rank, String username, int rating, String gameType) {}
+
+    private static class LeaderboardModel extends AbstractTableModel {
+        private final List<Row> rows;
+        private final String[] cols = {"Rank", "Username", "Rating", "Game"};
+
+        LeaderboardModel(List<Row> rows) { this.rows = rows; }
+        public int getRowCount() { return rows.size(); }
+        public int getColumnCount() { return cols.length; }
+        public String getColumnName(int c){ return cols[c]; }
+        public Object getValueAt(int r, int c){
+            Row x = rows.get(r);
+            return switch (c) {
+                case 0 -> x.rank();
+                case 1 -> x.username();
+                case 2 -> x.rating();
+                case 3 -> x.gameType();
+                default -> "";
+            };
+        }
+    }
 }
