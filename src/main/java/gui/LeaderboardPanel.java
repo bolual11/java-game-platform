@@ -15,7 +15,7 @@ public class LeaderboardPanel extends JPanel {
     private final JComboBox<String> gameFilter = new JComboBox<>(new String[]{"All", "TicTacToe", "Chess", "Go"});
     private final JLabel message = new JLabel(" ", SwingConstants.LEFT);
 
-    public LeaderboardPanel(Supplier<List<Row>> loader) {
+    public <Row> LeaderboardPanel(Supplier<List<Row>> loader) {
         setLayout(new BorderLayout(8, 8));
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
         top.add(new JLabel("Game:"));
@@ -25,4 +25,4 @@ public class LeaderboardPanel extends JPanel {
         add(top, BorderLayout.NORTH);
 
 
-}
+}}

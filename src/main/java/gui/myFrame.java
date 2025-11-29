@@ -120,7 +120,7 @@ public class myFrame extends JFrame implements ActionListener {
 
 
         });
-
+        this.pack();
         this.setVisible(true);
 }
 
