@@ -4,7 +4,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Objects;
 
 public class Chess extends JFrame implements ActionListener {
 
@@ -12,19 +11,26 @@ public class Chess extends JFrame implements ActionListener {
     public JButton selected;
     public JPanel wDead;
     public JPanel bDead;
+    public JLabel currentPiece;
+    public int playerOne = 1;
+    public int playerTwo = 2;
+    public int currentTurn = 0;
+    public int currentPlayer = 0;
+    public JLabel turn;
 
     public Chess() {
 
         this.setSize(1400,900);
         this.setLayout(null);
         this.setTitle("Chess");
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         board = new JPanel();
         board.setBounds(450, 100, 500, 500);
         this.add(board);
         board.setLayout(new GridLayout(8, 8));
-        JLabel selected = new JLabel("", SwingConstants.LEFT);
-        selected.setBounds(100, 100, 100, 100);
-        this.add(selected);
+        currentPiece = new JLabel("", SwingConstants.LEFT);
+        currentPiece.setBounds(100, 100, 100, 100);
+        this.add(currentPiece);
 
         wDead = new JPanel();
         wDead.setBounds(300, 100, 100, 500);
@@ -66,8 +72,26 @@ public class Chess extends JFrame implements ActionListener {
         addPieceToBoard("knight_w.png");
         addPieceToBoard("rook_w.png");
 
+        currentTurn = playerOne;
+        currentPlayer = playerOne;
+
+        // turn = new JLabel("Player " + currentTurn + "'s Turn", SwingConstants.TOP);
+        // this.add(turn);
+
         this.setVisible(true);
 
+    }
+
+    public boolean confirmTurn() {
+        return currentPlayer == currentTurn;
+    }
+
+    public void switchTurn() {
+        if (currentPlayer == 1) {
+            currentPlayer = 2;
+        } else {
+
+        }
     }
 
     public void addPieceToBoard(String pieceName) {
@@ -79,60 +103,70 @@ public class Chess extends JFrame implements ActionListener {
         space.setIcon(icon);
 
         space.addActionListener(e -> {
-                String type = (String) space.getClientProperty("type");
-                if (selected == null) {
-                    if (!type.equals("whitespace.png")) {
-                        selected = space;
-                        space.setBackground(Color.BLUE);
-                    }
-                } else {
-                    if (type.equals("whitespace.png")) {
-                        Icon tempIcon = selected.getIcon();
-                        String tempType = (String) selected.getClientProperty("type");
+                if (confirmTurn()) {
+                    String type = (String) space.getClientProperty("type");
+                    if (selected == null) {
+                        if (!type.equals("whitespace.png")) {
+                            selected = space;
+                            String currentType = (String) space.getClientProperty("type");
+                            int underscoreIndex = currentType.indexOf('_');
+                            currentType = currentType.substring(0, underscoreIndex).toUpperCase();
+                            currentPiece.setText("Current: " + currentType);
 
-                        selected.setIcon(space.getIcon());
-                        selected.putClientProperty("type", space.getClientProperty("type"));
-
-                        space.setIcon(tempIcon);
-                        space.putClientProperty("type", tempType);
-
-                        selected.setBackground(null);
-                        selected = null;
-                    } else {
-
-                        JButton dead = new JButton(space.getIcon());
-                        dead.setOpaque(true);
-                        dead.setContentAreaFilled(false);
-                        dead.setBorderPainted(false);
-
-                        String pieceType = (String) space.getClientProperty("type");
-                        String deadType = pieceType.substring(type.length() - 5);
-                        System.out.println(deadType);
-                        if (deadType.charAt(0) == 'w') {
-                            wDead.revalidate();
-                            wDead.repaint();
-                            wDead.add(dead);
-                        } else {
-                            bDead.revalidate();
-                            bDead.repaint();
-                            bDead.add(dead);
+                            space.setBackground(Color.BLUE);
                         }
+                    } else {
+                        if (type.equals("whitespace.png")) {
+                            Icon tempIcon = selected.getIcon();
+                            String tempType = (String) selected.getClientProperty("type");
 
-                        space.setIcon(selected.getIcon());
-                        space.putClientProperty("type", (String) selected.getClientProperty("type"));
+                            selected.setIcon(space.getIcon());
+                            selected.putClientProperty("type", space.getClientProperty("type"));
 
-                        ImageIcon clear = new ImageIcon(getClass().getResource("whitespace.png"));
-                        Image clearResize = clear.getImage();
-                        clearResize = clearResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+                            space.setIcon(tempIcon);
+                            space.putClientProperty("type", tempType);
 
-                        selected.setIcon(new ImageIcon(clearResize));
-                        selected.putClientProperty("type", "whitespace.png");
+                            selected.setBackground(null);
+                            selected = null;
+                            currentPiece.setText("");
 
-                        selected.setBackground(null);
-                        selected = null;
 
-                        if (pieceType.substring(0, 4).equalsIgnoreCase("king")) {
+                        } else {
 
+                            JButton dead = new JButton(space.getIcon());
+                            dead.setOpaque(true);
+                            dead.setContentAreaFilled(false);
+                            dead.setBorderPainted(false);
+
+                            String pieceType = (String) space.getClientProperty("type");
+                            String deadType = pieceType.substring(type.length() - 5);
+                            if (deadType.charAt(0) == 'w') {
+                                wDead.revalidate();
+                                wDead.repaint();
+                                wDead.add(dead);
+                            } else {
+                                bDead.revalidate();
+                                bDead.repaint();
+                                bDead.add(dead);
+                            }
+
+                            space.setIcon(selected.getIcon());
+                            space.putClientProperty("type", (String) selected.getClientProperty("type"));
+
+                            ImageIcon clear = new ImageIcon(getClass().getResource("whitespace.png"));
+                            Image clearResize = clear.getImage();
+                            clearResize = clearResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+
+                            selected.setIcon(new ImageIcon(clearResize));
+                            selected.putClientProperty("type", "whitespace.png");
+
+                            selected.setBackground(null);
+                            selected = null;
+                            currentPiece.setText("");
+
+                            if (pieceType.substring(0, 4).equalsIgnoreCase("king")) {
+                                currentPiece.setText("Game over.");
+                            }
                         }
                     }
                 }
