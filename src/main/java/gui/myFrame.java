@@ -122,7 +122,6 @@ public class myFrame extends JFrame implements ActionListener {
                 String password = setPasswordField.getText();
                 String email = emailField.getText();
                 try {
-                    User user = new User(username, password, email);
                     authManager.register(username,password,email);
                     messageLabel.setText("Account created successfully!");
 
