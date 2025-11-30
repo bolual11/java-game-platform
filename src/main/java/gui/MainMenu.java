@@ -3,6 +3,7 @@ package gui;
 import javax.swing.*;
 import java.awt.*;
 
+// NEed to link to myFrame
 public class MainMenu extends JFrame {
 
     public MainMenu() {
