@@ -1,9 +1,6 @@
 package gui;
 
-import gameplatform.profile_and_authentication.AuthenticationManager;
-import gameplatform.profile_and_authentication.User;
-import gameplatform.profile_and_authentication.UserDatabaseStub;
-import gameplatform.profile_and_authentication.UserSession;
+import gameplatform.profile_and_authentication.*;
 
 
 import javax.swing.*;
@@ -13,9 +10,10 @@ import java.awt.event.ActionListener;
 
 
 public class myFrame extends JFrame implements ActionListener {
+    public UserDatabaseStub db = new UserDatabaseStub();
+    public AuthenticationManager authManager = new AuthenticationManager(db);
     public myFrame(){
-        UserDatabaseStub db = new UserDatabaseStub();
-        AuthenticationManager authManager = new AuthenticationManager(db);
+
 
 
         this.setSize(1400,900);
