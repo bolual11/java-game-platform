@@ -6,7 +6,7 @@ import javax.swing.JFrame;
 
 public class Main {
     public static void main(String[] args) {
-        // myFrame frame = new myFrame();
-        Chess frame = new Chess();
+        myFrame frame = new myFrame();
+        //Chess frame = new Chess();
     }
 }
