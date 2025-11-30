@@ -1,7 +1,6 @@
 package gui;
 
 import gameplatform.profile_and_authentication.User;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
