@@ -1,6 +1,8 @@
 package gui;
 
-import gameplatform.profile_and_authentication.User;
+import gameplatform.profile_and_authentication.*;
+
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -8,7 +10,11 @@ import java.awt.event.ActionListener;
 
 
 public class myFrame extends JFrame implements ActionListener {
+    public UserDatabaseStub db = new UserDatabaseStub();
+    public AuthenticationManager authManager = new AuthenticationManager(db);
     public myFrame(){
+
+
 
         this.setSize(1400,900);
         this.setTitle("Online Game Player");
@@ -18,6 +24,10 @@ public class myFrame extends JFrame implements ActionListener {
         titleLabel.setBounds(650, 50, 200, 30);
         titleLabel.setFont(new Font("Arial", Font.PLAIN, 30));
         this.add(titleLabel);
+
+        JLabel loginLabel = new JLabel("");
+        loginLabel.setBounds(650, 520, 300, 30);
+        loginLabel.setFont(loginLabel.getFont().deriveFont(Font.BOLD));
 
         JTextField userNameField = new JTextField();
         userNameField.setBounds(650, 350, 200, 30);
@@ -38,7 +48,19 @@ public class myFrame extends JFrame implements ActionListener {
         this.add(userNameField);
         this.add(passwordField);
         login.addActionListener(e -> {
-            userNameField.setText("Button clicked!");
+            String username = userNameField.getText();
+            String password = passwordField.getText();
+
+            UserSession session = authManager.login(username, password);
+
+            if (session == null) {
+                loginLabel.setText("Invalid username or password");
+            } else {
+                loginLabel.setText("Login successful!");
+            }
+
+
+
 
         });
         JLabel createAccountLabel = new JLabel("OR");
@@ -52,6 +74,7 @@ public class myFrame extends JFrame implements ActionListener {
         this.add(create);
 
         create.addActionListener(e -> {
+
             // Create and show a new window
             JFrame newWindow = new JFrame("Create Account");
             newWindow.setSize(400, 400);
@@ -99,7 +122,7 @@ public class myFrame extends JFrame implements ActionListener {
                 String password = setPasswordField.getText();
                 String email = emailField.getText();
                 try {
-                    User user = new User(username, password, email);
+                    authManager.register(username,password,email);
                     messageLabel.setText("Account created successfully!");
 
                 } catch (IllegalArgumentException ex) {
@@ -111,6 +134,7 @@ public class myFrame extends JFrame implements ActionListener {
 
                     });
 
+
             newWindow.setVisible(true);
 
 
@@ -119,6 +143,9 @@ public class myFrame extends JFrame implements ActionListener {
 
 
         });
+
+
+        this.add(loginLabel);
         this.setVisible(true);
 }
 
