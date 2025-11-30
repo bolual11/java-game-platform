@@ -1,10 +1,6 @@
-package gui;
-
-import gameplatform.profile_and_authentication.User;
-import gameplatform.profile_and_authentication.GameStats;
+package gui.chess;
 
 import javax.swing.*;
-import javax.swing.table.AbstractTableModel;
 import java.awt.*;
 import java.util.List;
 import java.util.function.Supplier;

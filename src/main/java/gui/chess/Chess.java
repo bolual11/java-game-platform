@@ -1,4 +1,4 @@
-package gui;
+package gui.chess;
 
 import javax.swing.*;
 import java.awt.*;

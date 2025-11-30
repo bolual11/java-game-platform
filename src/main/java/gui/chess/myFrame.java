@@ -1,4 +1,4 @@
-package gui;
+package gui.chess;
 
 import gameplatform.profile_and_authentication.User;
 import javax.swing.*;
