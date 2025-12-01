@@ -1,12 +1,25 @@
 package gui;
 
+import gameplatform.profile_and_authentication.AuthenticationManager;
+import gameplatform.profile_and_authentication.UserDatabaseStub;
+import gameplatform.profile_and_authentication.User;
+
 import javax.swing.*;
 import java.awt.*;
 
+// For everything other than login screen
 // NEed to link to myFrame
 public class MainMenu extends JFrame {
 
-    public MainMenu() {
+    private final AuthenticationManager auth;
+    private final UserDatabaseStub db;
+    private final User currentUser;
+
+    public MainMenu(AuthenticationManager auth, UserDatabaseStub db, User currentUser) {
+        this.auth = auth;
+        this.db = db;
+        this.currentUser = currentUser;
+
         setTitle("Main Menu");
         setSize(800, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -32,8 +45,7 @@ public class MainMenu extends JFrame {
 
         // View Profile:
         viewProfileBtn.addActionListener(e -> {
-            // for now just open a simple profile window
-            new ViewProfile().setVisible(true);
+            new ViewProfile(currentUser, db).setVisible(true);
         });
     }
 }
