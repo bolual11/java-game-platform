@@ -60,6 +60,7 @@ public class myFrame extends JFrame implements ActionListener {
                 loginLabel.setText("Invalid username or password");
             } else {
                 loginLabel.setText("Login successful!");
+                JFrame menu = new MainMenu(authManager, db, db.getUserByUsername(username));
             }
 
 
