@@ -57,10 +57,18 @@ public class myFrame extends JFrame implements ActionListener {
             UserSession session = authManager.login(username, password);
 
             if (session == null) {
+                loginLabel.setForeground(Color.RED);
                 loginLabel.setText("Invalid username or password");
             } else {
+                loginLabel.setForeground(Color.GREEN.darker());
                 loginLabel.setText("Login successful!");
+
+                // open main menu
                 JFrame menu = new MainMenu(authManager, db, db.getUserByUsername(username));
+                menu.setVisible(true);
+
+                // close the login window
+                this.dispose();
             }
 
 
