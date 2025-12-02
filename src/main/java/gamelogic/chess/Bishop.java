@@ -1,0 +1,41 @@
+package gamelogic.chess;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Bishop extends ChessPiece {
+
+    public Bishop(String color, Position position) {
+        super(color, position);
+    }
+
+    @Override
+    public List<Position> moves(Position pos) {
+        List<Position> validMoves = new ArrayList<>();
+
+        int row = pos.getRow();
+        int col = pos.getColumn();
+
+        // Move up-right
+        for (int r = row + 1, c = col + 1; r < 8 && c < 8; r++, c++) {
+            validMoves.add(new Position(r, c));
+        }
+
+        // Move up-left
+        for (int r = row + 1, c = col - 1; r < 8 && c >= 0; r++, c--) {
+            validMoves.add(new Position(r, c));
+        }
+
+        // Move down-right
+        for (int r = row - 1, c = col + 1; r >= 0 && c < 8; r--, c++) {
+            validMoves.add(new Position(r, c));
+        }
+
+        // Move down-left
+        for (int r = row - 1, c = col - 1; r >= 0 && c >= 0; r--, c--) {
+            validMoves.add(new Position(r, c));
+        }
+
+        return validMoves;
+    }
+}
