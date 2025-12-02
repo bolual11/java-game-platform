@@ -13,8 +13,8 @@ import java.awt.event.ActionListener;
 
 // For login screen
 public class myFrame extends JFrame implements ActionListener {
-    public UserDatabaseStub db = new UserDatabaseStub();
-    public AuthenticationManager authManager = new AuthenticationManager(db);
+    public static UserDatabaseStub db = new UserDatabaseStub();
+    public static AuthenticationManager authManager = new AuthenticationManager(db);
     public myFrame(){
 
 

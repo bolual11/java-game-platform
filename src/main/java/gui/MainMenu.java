@@ -75,5 +75,29 @@ public class MainMenu extends JFrame {
         viewProfileBtn.addActionListener(e -> {
             new ViewProfile(currentUser, db).setVisible(true);
         });
+        logoutBtn.addActionListener(e -> {
+            this.dispose();
+            JFrame login = new myFrame();
+        });
+        manageAccountBtn.addActionListener(e -> {
+            JFrame newWindow = new JFrame("Manage Account");
+            newWindow.setSize(400, 400);
+            JPanel manage = new JPanel(new GridLayout(0, 1, 10, 10));
+            JButton changePassword = new JButton("Change Password");
+            JButton changeEmail = new JButton("Change Email");
+            JButton changeUsername = new JButton("Change Username");
+            JButton deleteAccount = new JButton("Delete Account");
+            manage.add(changePassword);
+            manage.add(changeEmail);
+            manage.add(changeUsername);
+            manage.add(deleteAccount);
+            newWindow.add(manage);
+            newWindow.setLocationRelativeTo(null);
+
+            newWindow.setVisible(true);
+
+
+
+        });
     }
 }
