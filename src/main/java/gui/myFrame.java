@@ -1,6 +1,9 @@
 package gui;
 
 import gameplatform.profile_and_authentication.*;
+import gameplatform.profile_and_authentication.UserDatabaseStub;
+import gameplatform.profile_and_authentication.User;
+import gameplatform.profile_and_authentication.UserSession;
 
 
 import javax.swing.*;
@@ -8,7 +11,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-
+// For login screen
 public class myFrame extends JFrame implements ActionListener {
     public UserDatabaseStub db = new UserDatabaseStub();
     public AuthenticationManager authManager = new AuthenticationManager(db);
@@ -54,9 +57,18 @@ public class myFrame extends JFrame implements ActionListener {
             UserSession session = authManager.login(username, password);
 
             if (session == null) {
+                loginLabel.setForeground(Color.RED);
                 loginLabel.setText("Invalid username or password");
             } else {
+                loginLabel.setForeground(Color.GREEN.darker());
                 loginLabel.setText("Login successful!");
+
+                // open main menu
+                JFrame menu = new MainMenu(authManager, db, db.getUserByUsername(username));
+                menu.setVisible(true);
+
+                // close the login window
+                this.dispose();
             }
 
 
