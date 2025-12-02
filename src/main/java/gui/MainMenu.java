@@ -42,6 +42,7 @@ public class MainMenu extends JFrame {
         panel.add(logoutBtn);
 
         add(panel);
+        this.setVisible(true);
 
         // View Profile:
         viewProfileBtn.addActionListener(e -> {

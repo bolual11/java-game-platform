@@ -1,14 +1,18 @@
 package gamelogic;
 
+import matchmaking.GameType;
+import matchmaking.Match;
+
 import java.util.List;
 
 // TODO: import the classes Match, GameType, and Player
 
 public abstract class Game {
+    private final List<Player> players;
     protected Match matchInstance;
     protected GameType gameType;
     protected int[][] board;
-    protected List<Player> players;
+    //protected List<Player> players;
     protected GameStatus gameStatus;
 
     public Game(Match matchInstance, GameType gameType, List<Player> players, int boardRows, int boardCols) {
