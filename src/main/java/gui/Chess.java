@@ -1,9 +1,13 @@
 package gui;
 
+import gameplatform.profile_and_authentication.User;
+import gameplatform.profile_and_authentication.UserProfile;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
 public class Chess extends JFrame implements ActionListener {
 
@@ -12,13 +16,23 @@ public class Chess extends JFrame implements ActionListener {
     public JPanel wDead;
     public JPanel bDead;
     public JLabel currentPiece;
-    public int playerOne = 1;
-    public int playerTwo = 2;
-    public int currentTurn = 0;
-    public int currentPlayer = 0;
+    public List<UserProfile> players;
+    public UserProfile playerOne;
+    public UserProfile playerTwo;
+    public UserProfile currentTurn;
     public JLabel turn;
 
     public Chess() {
+
+        List<UserProfile> users = List.of(
+                new UserProfile(new User("player1", "pass1_hash", "p1@test.com")),
+                new UserProfile(new User("player2", "pass2_hash", "p2@test.com"))
+        );
+
+        players = users;
+        playerOne = players.get(0);
+        playerTwo = players.get(1);
+        currentTurn = playerOne;
 
         this.setSize(1400,900);
         this.setLayout(null);
@@ -72,26 +86,66 @@ public class Chess extends JFrame implements ActionListener {
         addPieceToBoard("knight_w.png");
         addPieceToBoard("rook_w.png");
 
-        currentTurn = playerOne;
-        currentPlayer = playerOne;
-
-        // turn = new JLabel("Player " + currentTurn + "'s Turn", SwingConstants.TOP);
-        // this.add(turn);
-
+        turn = new JLabel(playerOne.getDisplayName() + "'s Turn", SwingConstants.LEFT);
+        turn.setBounds(650, 50, 300, 30);
+        this.add(turn);
         this.setVisible(true);
 
     }
 
-    public boolean confirmTurn() {
-        return currentPlayer == currentTurn;
+    public void rotateBoard() {
+
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+
+                int indexOfSpace = row * 8 + col;
+                int indexOfParallel = (8 - row - 1) * 8 + (8 - col - 1);
+
+                if (indexOfSpace < indexOfParallel) {
+                    JButton spaceButton = (JButton) board.getComponent(indexOfSpace);
+                    JButton parallelButton = (JButton) board.getComponent(indexOfParallel);
+
+                    Icon tempSymbol = spaceButton.getIcon();
+                    String tempType = (String) spaceButton.getClientProperty("type");
+
+                    spaceButton.setIcon(parallelButton.getIcon());
+                    spaceButton.putClientProperty("type", parallelButton.getClientProperty("type"));
+
+                    parallelButton.setIcon(tempSymbol);
+                    parallelButton.putClientProperty("type", tempType);
+                }
+            }
+        }
+
+        board.revalidate();
+        board.repaint();
+
     }
 
-    public void switchTurn() {
-        if (currentPlayer == 1) {
-            currentPlayer = 2;
+    public void switchTurn(UserProfile current) {
+        if (current.equals(playerOne)) {
+            rotateBoard();
+            turn.setText(playerTwo.getDisplayName() + "'s Turn");
+            currentTurn = playerTwo;
         } else {
-
+            rotateBoard();
+            turn.setText(playerOne.getDisplayName() + "'s Turn");
+            currentTurn = playerOne;
         }
+    }
+
+    public boolean validSelection(JButton piece) {
+        String type = (String) piece.getClientProperty("type");
+        String typeEnding = type.substring(type.length() - 5);
+
+        if (typeEnding.charAt(0) == 'w' && currentTurn == playerOne) {
+            return true;
+        } else if (typeEnding.charAt(0) == 'b' && currentTurn == playerTwo) {
+            return true;
+        }
+
+        return false;
+
     }
 
     public void addPieceToBoard(String pieceName) {
@@ -103,20 +157,21 @@ public class Chess extends JFrame implements ActionListener {
         space.setIcon(icon);
 
         space.addActionListener(e -> {
-                if (confirmTurn()) {
-                    String type = (String) space.getClientProperty("type");
-                    if (selected == null) {
-                        if (!type.equals("whitespace.png")) {
-                            selected = space;
-                            String currentType = (String) space.getClientProperty("type");
-                            int underscoreIndex = currentType.indexOf('_');
-                            currentType = currentType.substring(0, underscoreIndex).toUpperCase();
-                            currentPiece.setText("Current: " + currentType);
+            {
+                String type = (String) space.getClientProperty("type");
+                if (selected == null) {
+                    if (!type.equals("whitespace.png")) {
+                        selected = space;
+                        String currentType = (String) space.getClientProperty("type");
+                        int underscoreIndex = currentType.indexOf('_');
+                        currentType = currentType.substring(0, underscoreIndex).toUpperCase();
+                        currentPiece.setText("Current: " + currentType);
 
-                            space.setBackground(Color.BLUE);
-                        }
-                    } else {
-                        if (type.equals("whitespace.png")) {
+                        space.setBackground(Color.BLUE);
+                    }
+                } else {
+                    if (type.equals("whitespace.png")) {
+                        if (validSelection(selected)) {
                             Icon tempIcon = selected.getIcon();
                             String tempType = (String) selected.getClientProperty("type");
 
@@ -129,10 +184,25 @@ public class Chess extends JFrame implements ActionListener {
                             selected.setBackground(null);
                             selected = null;
                             currentPiece.setText("");
+                            switchTurn(currentTurn);
+                        }
 
+                    } else {
 
-                        } else {
+                        if (validSelection(space)) {
+                            selected.setBackground(null);
 
+                            selected = space;
+
+                            String currentType = (String) space.getClientProperty("type");
+                            int underscoreIndex = currentType.indexOf('_');
+                            currentType = currentType.substring(0, underscoreIndex).toUpperCase();
+                            currentPiece.setText("Current: " + currentType);
+
+                            space.setBackground(Color.BLUE);
+                        }
+
+                        else if (validSelection(selected)) {
                             JButton dead = new JButton(space.getIcon());
                             dead.setOpaque(true);
                             dead.setContentAreaFilled(false);
@@ -165,11 +235,15 @@ public class Chess extends JFrame implements ActionListener {
                             currentPiece.setText("");
 
                             if (pieceType.substring(0, 4).equalsIgnoreCase("king")) {
-                                currentPiece.setText("Game over.");
+                                turn.setText("Game over.");
+                                currentPiece.setText("");
                             }
+
+                            switchTurn(currentTurn);
                         }
                     }
                 }
+            }
         });
 
         space.putClientProperty("type", pieceName);
