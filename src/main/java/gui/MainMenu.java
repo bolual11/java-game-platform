@@ -121,6 +121,9 @@ public class MainMenu extends JFrame {
                 changeButton.setPreferredSize(new Dimension(200, 30));
 
                 changePasswordWindow.add(changeButton);
+                changeButton.addActionListener(event -> {
+                    passwordLabel.setText("password");
+                });
                 changePasswordWindow.setLocationRelativeTo(null);
                 changePasswordWindow.setVisible(true);
             });
@@ -128,6 +131,10 @@ public class MainMenu extends JFrame {
 
 
 
+        });
+
+        viewProfileBtn.addActionListener(e -> {
+            JFrame profile = new ViewProfile(currentUser.getUsername(), currentUser.getEmail());
         });
     }
 }
