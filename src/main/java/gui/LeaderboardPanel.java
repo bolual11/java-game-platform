@@ -1,28 +1,32 @@
 package gui;
 
-import gameplatform.profile_and_authentication.User;
-import gameplatform.profile_and_authentication.GameStats;
-
 import javax.swing.*;
-import javax.swing.table.AbstractTableModel;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.util.List;
-import java.util.function.Supplier;
 
 public class LeaderboardPanel extends JPanel {
 
-    private final JTable table = new JTable();
-    private final JComboBox<String> gameFilter = new JComboBox<>(new String[]{"All", "TicTacToe", "Chess", "Go"});
-    private final JLabel message = new JLabel(" ", SwingConstants.LEFT);
+    private JTable table;
 
-    public <Row> LeaderboardPanel(Supplier<List<Row>> loader) {
-        setLayout(new BorderLayout(8, 8));
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(new JLabel("Game:"));
-        top.add(gameFilter);
-        JButton refresh = new JButton("Refresh");
-        top.add(refresh);
-        add(top, BorderLayout.NORTH);
+    public LeaderboardPanel() {
+        setLayout(new BorderLayout(10, 10));
 
+        // Title
+        JLabel title = new JLabel("Leaderboard", SwingConstants.CENTER);
+        title.setFont(new Font("Arial", Font.BOLD, 20));
+        add(title, BorderLayout.NORTH);
 
-}}
+        // Table model with placeholder (since it's just a prototype)
+        DefaultTableModel model = new DefaultTableModel(
+                new Object[][]{
+                        {"player1", 10, 5},
+                        {"player2", 8, 3},
+                        {"player3", 6, 4}
+                },
+                new String[]{"Username", "Wins", "Losses"}
+        );
+
+        table = new JTable(model);
+        add(new JScrollPane(table), BorderLayout.CENTER);
+    }
+}
