@@ -56,6 +56,14 @@ public class MainMenu extends JFrame {
 
 
         JButton leaderboardBtn = new JButton("View Leaderboard");
+        leaderboardBtn.addActionListener(e -> {
+            JFrame f = new JFrame("Leaderboard");
+            f.setSize(600, 400);
+            f.setLocationRelativeTo(this);
+            f.add(new LeaderboardPanel()); // should fix row error
+            f.setVisible(true);
+        });
+
         JButton viewProfileBtn = new JButton("View Profile");
         JButton searchProfilesBtn = new JButton("Search Profiles");
         JButton manageAccountBtn = new JButton("Manage Account");
