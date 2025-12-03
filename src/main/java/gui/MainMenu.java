@@ -93,11 +93,58 @@ public class MainMenu extends JFrame {
             manage.add(deleteAccount);
             newWindow.add(manage);
             newWindow.setLocationRelativeTo(null);
+            changePassword.addActionListener(ev -> {
+                JFrame changePasswordWindow = new JFrame("Create Account");
+                changePasswordWindow.setTitle("Change Password");
+                changePasswordWindow.setSize(300, 300);
+                changePasswordWindow.setLayout(null);
+                JLabel current = new JLabel("Current: ");
+                current.setBounds(20, 30, 100, 30);
+                changePasswordWindow.add(current);
+                JTextField currentField = new JTextField();
+                currentField.setBounds(90, 30, 150, 30);
+                changePasswordWindow.add(currentField);
+                JLabel newPassword = new JLabel("New: ");
+                newPassword.setBounds(20, 70, 100, 30);
+                changePasswordWindow.add(newPassword);
+                JTextField newPassField = new JTextField();
+                newPassField.setBounds(90, 70, 150, 30);
+                changePasswordWindow.add(newPassField);
+
+                JLabel passwordLabel = new JLabel("");
+                passwordLabel.setBounds(90, 100, 200, 30);
+                passwordLabel.setForeground(Color.BLACK); // you can change color
+                changePasswordWindow.add(passwordLabel);
+
+                JButton changeButton = new JButton("Change Password");
+                changeButton.setBounds(90, 130, 150, 30);
+                changeButton.setPreferredSize(new Dimension(200, 30));
+
+                changePasswordWindow.add(changeButton);
+                changeButton.addActionListener(event -> {
+                    String currentPass = currentField.getText();
+                    String newPass = newPassField.getText();
+                    boolean changed = auth.changePassword(currentUser.getUsername(), currentPass, newPass);
+                    if(!changed){
+                        passwordLabel.setText("Could not change Password");
+                    }
+                    else{
+                        passwordLabel.setText("Password Changed");
+                    }
+                });
+
+                changePasswordWindow.setLocationRelativeTo(null);
+                changePasswordWindow.setVisible(true);
+            });
 
             newWindow.setVisible(true);
 
 
 
+        });
+
+        viewProfileBtn.addActionListener(e -> {
+            JFrame profile = new ViewProfile(currentUser.getUsername(), currentUser.getEmail());
         });
     }
 }

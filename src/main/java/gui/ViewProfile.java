@@ -33,6 +33,7 @@ public class ViewProfile extends JFrame {
         panel.add(new JLabel("0"));
 
         add(panel);
+        this.setVisible(true);
     }
 
     public ViewProfile(User currentUser, UserDatabaseStub db) {
