@@ -75,5 +75,59 @@ public class MainMenu extends JFrame {
         viewProfileBtn.addActionListener(e -> {
             new ViewProfile(currentUser, db).setVisible(true);
         });
+        logoutBtn.addActionListener(e -> {
+            this.dispose();
+            JFrame login = new myFrame();
+        });
+        manageAccountBtn.addActionListener(e -> {
+            JFrame newWindow = new JFrame("Manage Account");
+            newWindow.setSize(400, 400);
+            JPanel manage = new JPanel(new GridLayout(0, 1, 10, 10));
+            JButton changePassword = new JButton("Change Password");
+            JButton changeEmail = new JButton("Change Email");
+            JButton changeUsername = new JButton("Change Username");
+            JButton deleteAccount = new JButton("Delete Account");
+            manage.add(changePassword);
+            manage.add(changeEmail);
+            manage.add(changeUsername);
+            manage.add(deleteAccount);
+            newWindow.add(manage);
+            newWindow.setLocationRelativeTo(null);
+            changePassword.addActionListener(ev -> {
+                JFrame changePasswordWindow = new JFrame("Create Account");
+                changePasswordWindow.setTitle("Change Password");
+                changePasswordWindow.setSize(300, 300);
+                changePasswordWindow.setLayout(null);
+                JLabel current = new JLabel("Current: ");
+                current.setBounds(20, 30, 100, 30);
+                changePasswordWindow.add(current);
+                JTextField currentField = new JTextField();
+                currentField.setBounds(90, 30, 150, 30);
+                changePasswordWindow.add(currentField);
+                JLabel newPassword = new JLabel("New: ");
+                newPassword.setBounds(20, 70, 100, 30);
+                changePasswordWindow.add(newPassword);
+                JTextField newPassField = new JTextField();
+                newPassField.setBounds(90, 70, 150, 30);
+                changePasswordWindow.add(newPassField);
+
+                JLabel passwordLabel = new JLabel("HI");
+                passwordLabel.setBounds(90, 100, 200, 30);
+                passwordLabel.setForeground(Color.BLACK); // you can change color
+                changePasswordWindow.add(passwordLabel);
+
+                JButton changeButton = new JButton("Change Password");
+                changeButton.setBounds(90, 130, 150, 30);
+                changeButton.setPreferredSize(new Dimension(200, 30));
+
+                changePasswordWindow.add(changeButton);
+                changePasswordWindow.setLocationRelativeTo(null);
+                changePasswordWindow.setVisible(true);
+            });
+            newWindow.setVisible(true);
+
+
+
+        });
     }
 }
