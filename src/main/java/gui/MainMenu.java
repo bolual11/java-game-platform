@@ -111,7 +111,7 @@ public class MainMenu extends JFrame {
                 newPassField.setBounds(90, 70, 150, 30);
                 changePasswordWindow.add(newPassField);
 
-                JLabel passwordLabel = new JLabel("HI");
+                JLabel passwordLabel = new JLabel("");
                 passwordLabel.setBounds(90, 100, 200, 30);
                 passwordLabel.setForeground(Color.BLACK); // you can change color
                 changePasswordWindow.add(passwordLabel);
@@ -122,11 +122,21 @@ public class MainMenu extends JFrame {
 
                 changePasswordWindow.add(changeButton);
                 changeButton.addActionListener(event -> {
-                    passwordLabel.setText("password");
+                    String currentPass = currentField.getText();
+                    String newPass = newPassField.getText();
+                    boolean changed = auth.changePassword(currentUser.getUsername(), currentPass, newPass);
+                    if(!changed){
+                        passwordLabel.setText("Could not change Password");
+                    }
+                    else{
+                        passwordLabel.setText("Password Changed");
+                    }
                 });
+
                 changePasswordWindow.setLocationRelativeTo(null);
                 changePasswordWindow.setVisible(true);
             });
+
             newWindow.setVisible(true);
 
 
