@@ -52,13 +52,13 @@ public class ChessTest {
 
         // --- 2. Legal pawn move (white pawn 2 steps forward) ---
         ChessMove pawnDoubleStep = new ChessMove(
-                new Position(6, 4),   // from row 6, col 4
-                new Position(4, 4)    // to row 4, col 4
+                new Position(6, 4),
+                new Position(4, 4)
         );
 
         boolean ok1 = game.makeMove(game.getCurrentPlayer(), pawnDoubleStep);
         check("white pawn double-step is legal", ok1);
-        board = game.getPieceBoard(); // refresh reference
+        board = game.getPieceBoard();
 
         check("pawn actually moved to (4,4)",
                 board[4][4] instanceof Pawn &&
@@ -69,30 +69,25 @@ public class ChessTest {
         check("current player is now black",
                 game.getCurrentPlayer() == black);
 
-        // --- 4. Illegal pawn move (sideways) ---
+        // --- 4. Illegal pawn move (sideways, should fail) ---
         ChessMove illegalPawnMove = new ChessMove(
-                new Position(6, 3),   // starting pawn
-                new Position(6, 7)    // sideways = illegal
+                new Position(6, 3),
+                new Position(6, 7)
         );
 
         boolean ok2 = game.makeMove(game.getCurrentPlayer(), illegalPawnMove);
         check("illegal pawn move is rejected", !ok2);
 
         // --- 5. Rook move test for black rook ---
-        // move black rook from (0,0) downwards if path is clear
-        ChessMove rookMove = new ChessMove(
-                new Position(0, 0),
-                new Position(2, 0)
-        );
-
+        ChessMove rookMove = new ChessMove(new Position(0, 0), new Position(2, 0));
         boolean ok3 = game.makeMove(game.getCurrentPlayer(), rookMove);
-        check("black rook vertical move is legal", ok3);
+        check("black rook vertical move blocked by pawn", !ok3);
 
-        board = game.getPieceBoard();
-        check("rook actually moved to (2,0)",
-                board[2][0] instanceof Rook &&
-                        "black".equalsIgnoreCase(board[2][0].getColor()) &&
-                        board[0][0] == null);
+        ChessPiece[][] pieces = game.getPieceBoard();
+        ChessPiece rookDest = pieces[2][0];
+
+        // The rook must NOT move because a pawn is in the way.
+        check("rook did NOT move to (2,0)", rookDest == null);
 
         // --- Summary ---
         System.out.println();

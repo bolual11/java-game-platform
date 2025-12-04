@@ -10,24 +10,74 @@ public class Queen extends ChessPiece {
     }
 
     @Override
-    public List<Position> moves(Position pos) {
+    public List<Position> moves(Position pos, ChessPiece[][] board) {
         List<Position> validMoves = new ArrayList<>();
 
         int row = pos.getRow();
         int col = pos.getColumn();
 
-        // Rook-like (vertical & horizontal)
-        for (int r = row + 1; r < 8; r++) validMoves.add(new Position(r, col));
-        for (int r = row - 1; r >= 0; r--) validMoves.add(new Position(r, col));
-        for (int c = col + 1; c < 8; c++) validMoves.add(new Position(row, c));
-        for (int c = col - 1; c >= 0; c--) validMoves.add(new Position(row, c));
+        // Rook-like: vertical + horizontal
 
-        // Bishop-like (diagonal)
-        for (int r = row + 1, c = col + 1; r < 8 && c < 8; r++, c++) validMoves.add(new Position(r, c));
-        for (int r = row + 1, c = col - 1; r < 8 && c >= 0; r++, c--) validMoves.add(new Position(r, c));
-        for (int r = row - 1, c = col + 1; r >= 0 && c < 8; r--, c++) validMoves.add(new Position(r, c));
-        for (int r = row - 1, c = col - 1; r >= 0 && c >= 0; r--, c--) validMoves.add(new Position(r, c));
+        // Up
+        for (int r = row - 1; r >= 0; r--) {
+            if (!addSquareOrStop(validMoves, board, r, col)) break;
+        }
+
+        // Down
+        for (int r = row + 1; r < 8; r++) {
+            if (!addSquareOrStop(validMoves, board, r, col)) break;
+        }
+
+        // Left
+        for (int c = col - 1; c >= 0; c--) {
+            if (!addSquareOrStop(validMoves, board, row, c)) break;
+        }
+
+        // Right
+        for (int c = col + 1; c < 8; c++) {
+            if (!addSquareOrStop(validMoves, board, row, c)) break;
+        }
+
+        // Bishop-like: diagonals
+
+        // Up-right
+        for (int r = row - 1, c = col + 1; r >= 0 && c < 8; r--, c++) {
+            if (!addSquareOrStop(validMoves, board, r, c)) break;
+        }
+
+        // Up-left
+        for (int r = row - 1, c = col - 1; r >= 0 && c >= 0; r--, c--) {
+            if (!addSquareOrStop(validMoves, board, r, c)) break;
+        }
+
+        // Down-right
+        for (int r = row + 1, c = col + 1; r < 8 && c < 8; r++, c++) {
+            if (!addSquareOrStop(validMoves, board, r, c)) break;
+        }
+
+        // Down-left
+        for (int r = row + 1, c = col - 1; r < 8 && c >= 0; r++, c--) {
+            if (!addSquareOrStop(validMoves, board, r, c)) break;
+        }
 
         return validMoves;
     }
+
+    private boolean addSquareOrStop(List<Position> moves,
+                                    ChessPiece[][] board,
+                                    int r, int c) {
+        ChessPiece target = board[r][c];
+
+        if (target == null) {
+            moves.add(new Position(r, c));
+            return true;
+        }
+
+        if (!target.getColor().equalsIgnoreCase(this.getColor())) {
+            moves.add(new Position(r, c));
+        }
+
+        return false;
+    }
+
 }

@@ -22,7 +22,7 @@ public class King extends ChessPiece {
 
     // King moves only 1 square in any direction
     @Override
-    public List<Position> moves(Position pos) {
+    public List<Position> moves(Position pos, ChessPiece[][] board) {
         List<Position> validMoves = new ArrayList<>();
 
         int row = pos.getRow();

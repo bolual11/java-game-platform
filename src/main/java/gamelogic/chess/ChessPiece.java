@@ -33,5 +33,5 @@ public abstract class ChessPiece {
     }
 
     // UML: moves(pos: Position): List<Position>
-    public abstract java.util.List<Position> moves(Position pos);
+    public abstract java.util.List<Position> moves(Position pos, ChessPiece[][] board);
 }

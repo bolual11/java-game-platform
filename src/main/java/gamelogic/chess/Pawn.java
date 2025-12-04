@@ -10,40 +10,51 @@ public class Pawn extends ChessPiece {
     }
 
     @Override
-    public List<Position> moves(Position pos) {
+    public List<Position> moves(Position pos, ChessPiece[][] board) {
         List<Position> validMoves = new ArrayList<>();
 
         int row = pos.getRow();
         int col = pos.getColumn();
 
-        // Direction: white moves up (-1), black moves down (+1)
-        int dir = color.equals("white") ? -1 : 1;
+        // White moves "up" (towards row 0), black moves "down" (towards row 7)
+        int dir = getColor().equalsIgnoreCase("white") ? -1 : 1;
 
-        // 1-step forward
-        int forwardRow = row + dir;
-        if (forwardRow >= 0 && forwardRow < 8) {
-            validMoves.add(new Position(forwardRow, col));
-        }
+        // One step forward
+        int nextRow = row + dir;
+        if (nextRow >= 0 && nextRow < 8 && board[nextRow][col] == null) {
+            validMoves.add(new Position(nextRow, col));
 
-        // 2-step forward (starting rows: white = 6, black = 1)
-        boolean isStartRow = (color.equals("white") && row == 6) ||
-                (color.equals("black") && row == 1);
-
-        if (isStartRow) {
-            int twoForward = row + (2 * dir);
-            if (twoForward >= 0 && twoForward < 8) {
-                validMoves.add(new Position(twoForward, col));
+            // Two steps from starting row (only if both squares are empty)
+            int startRow = getColor().equalsIgnoreCase("white") ? 6 : 1;
+            int twoStepRow = row + 2 * dir;
+            if (row == startRow &&
+                    twoStepRow >= 0 && twoStepRow < 8 &&
+                    board[twoStepRow][col] == null) {
+                validMoves.add(new Position(twoStepRow, col));
             }
         }
 
-        // Diagonal captures (left & right)
-        int diagLeft = col - 1;
-        int diagRight = col + 1;
-
-        if (diagLeft >= 0) validMoves.add(new Position(forwardRow, diagLeft));
-        if (diagRight < 8) validMoves.add(new Position(forwardRow, diagRight));
+        // Diagonal captures
+        int captureRow = row + dir;
+        if (captureRow >= 0 && captureRow < 8) {
+            // left diagonal
+            if (col - 1 >= 0) {
+                ChessPiece left = board[captureRow][col - 1];
+                if (left != null && !left.getColor().equalsIgnoreCase(getColor())) {
+                    validMoves.add(new Position(captureRow, col - 1));
+                }
+            }
+            // right diagonal
+            if (col + 1 < 8) {
+                ChessPiece right = board[captureRow][col + 1];
+                if (right != null && !right.getColor().equalsIgnoreCase(getColor())) {
+                    validMoves.add(new Position(captureRow, col + 1));
+                }
+            }
+        }
 
         return validMoves;
     }
+
 }
 
