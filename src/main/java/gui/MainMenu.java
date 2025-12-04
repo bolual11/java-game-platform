@@ -9,6 +9,7 @@ import gui.tictactoe.TicTacToe;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Objects;
 
 // For everything other than login screen
 // NEed to link to myFrame
@@ -151,13 +152,13 @@ public class MainMenu extends JFrame {
                 changeUsernameWindow.setTitle("Change Username");
                 changeUsernameWindow.setSize(300, 300);
                 changeUsernameWindow.setLayout(null);
-                JLabel currentUserLabel = new JLabel("Current: ");
+                JLabel currentUserLabel = new JLabel("New: ");
                 currentUserLabel.setBounds(20, 30, 100, 30);
                 changeUsernameWindow.add(currentUserLabel);
                 JTextField currentUserField = new JTextField();
                 currentUserField.setBounds(90, 30, 150, 30);
                 changeUsernameWindow.add(currentUserField);
-                JLabel newUser = new JLabel("New: ");
+                JLabel newUser = new JLabel("Confirm: ");
                 newUser.setBounds(20, 70, 100, 30);
                 changeUsernameWindow.add(newUser);
                 JTextField newUserField = new JTextField();
@@ -178,7 +179,7 @@ public class MainMenu extends JFrame {
                     String currentUsername= currentUserField.getText();
                     String newUsername = newUserField.getText();
                     boolean update = currentUser.setUsername(newUsername);
-                    if(!update){
+                    if(!update || !Objects.equals(currentUsername, newUsername)){
                         userLabel.setText("Could not change Username");
                     }
                     else{
