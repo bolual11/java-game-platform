@@ -222,9 +222,10 @@ public class MainMenu extends JFrame {
                     String newEmail = newEmailField.getText();
                     boolean update = currentUser.setEmail(newEmail);
                     if(!update){
-                        emailLabel.setText("Could not change Username");
+                        emailLabel.setText("Could not change Email");
                     }
                     else{
+                        emailLabel.setText("Succesfully changed");
                         db.updateUser(currentUser);
                     }
 

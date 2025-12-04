@@ -9,12 +9,12 @@ import gui.myFrame;
 
 public class Main {
     public static void main(String[] args) {
-       // SwingUtilities.invokeLater(() -> new myFrame());
-//        UserDatabaseStub db = new UserDatabaseStub();
-//        AuthenticationManager auth = new AuthenticationManager(db);
-//        User user= new User("king", "123456", "king@gmail.com");
-//        JFrame menu = new MainMenu(auth, db, user);
+        //SwingUtilities.invokeLater(() -> new myFrame());
+        UserDatabaseStub db = new UserDatabaseStub();
+        AuthenticationManager auth = new AuthenticationManager(db);
+        User user= new User("king", "123456", "king@gmail.com");
+        JFrame menu = new MainMenu(auth, db, user);
 
-        Chess chess = new Chess();
+       // Chess chess = new Chess();
     }
 }
