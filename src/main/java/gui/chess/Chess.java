@@ -1,9 +1,7 @@
 package gui.chess;
 
 import gamelogic.Player;
-import gamelogic.chess.Bishop;
-import gamelogic.chess.ChessGame;
-import gamelogic.chess.Position;
+import gamelogic.chess.*;
 import gameplatform.profile_and_authentication.User;
 import gameplatform.profile_and_authentication.UserProfile;
 import matchmaking.GameType;
@@ -27,6 +25,7 @@ public class Chess extends JFrame implements ActionListener {
     public Player playerTwo;
     public Player currentTurn;
     public JLabel turn;
+    public ChessGame chessMatch;
 
     public Chess() {
 
@@ -37,6 +36,11 @@ public class Chess extends JFrame implements ActionListener {
         playerOne = players.get(0);
         playerTwo = players.get(1);
         currentTurn = playerOne;
+
+        List<UserProfile> users = List.of(
+                new UserProfile(new User("player1", "pass1_hash", "p1@test.com")),
+                new UserProfile(new User("player2", "pass2_hash", "p2@test.com"))
+        );
 
         this.setSize(1400, 900);
         this.setLayout(null);
@@ -60,42 +64,30 @@ public class Chess extends JFrame implements ActionListener {
         bDead.setLayout(new GridLayout(8, 2));
         this.add(bDead);
 
-        ChessGame chessMatch = new ChessGame(new Match(GameType.CHESS, ), players);
-        addPieceToBoard("rook_b.png");
-        addPieceToBoard("knight_b.png");
-        addPieceToBoard("bishop_b.png");
-        addPieceToBoard("queen_b.png");
-        addPieceToBoard("king_b.png");
-        addPieceToBoard("bishop_b.png");
-        addPieceToBoard("knight_b.png");
-        addPieceToBoard("rook_b.png");
+        chessMatch = new ChessGame(new Match(GameType.CHESS, users), players);
+        chessMatch.initializeGame();
+        boardRefresh();
 
-        for (int pawnIter = 0; pawnIter < 8; pawnIter++) {
-            addPieceToBoard("pawn_b.png");
-        }
-
-        for (int spaceIter = 0; spaceIter < 32; spaceIter++) {
-            addPieceToBoard("whitespace.png");
-        }
-
-        for (int pawnIter = 0; pawnIter < 8; pawnIter++) {
-            addPieceToBoard("pawn_w.png");
-        }
-
-        addPieceToBoard("rook_w.png");
-        addPieceToBoard("knight_w.png");
-        addPieceToBoard("bishop_w.png");
-        addPieceToBoard("queen_w.png");
-        addPieceToBoard("king_w.png");
-        addPieceToBoard("bishop_w.png");
-        addPieceToBoard("knight_w.png");
-        addPieceToBoard("rook_w.png");
-
-        turn = new JLabel(playerOne.getDisplayName() + "'s Turn", SwingConstants.LEFT);
-        turn.setBounds(650, 50, 300, 30);
-        this.add(turn);
         this.setVisible(true);
 
+    }
+
+    public void boardRefresh() {
+
+        if (board.getComponentCount() > 0) {
+            board.removeAll();
+            board.revalidate();
+            board.repaint();
+        }
+
+        ChessPiece[][] board = chessMatch.getPieceBoard();
+
+        for (int row = 0; row < board.length; row++) {
+            for (int col = 0; col < board[0].length; col++) {
+                ChessPiece piece = board[row][col];
+                addPieceToBoard(piece);
+            }
+        }
     }
 
     public void rotateBoard() {
@@ -127,211 +119,153 @@ public class Chess extends JFrame implements ActionListener {
 
     }
 
-    public void switchTurn(UserProfile current) {
-        if (current.equals(playerOne)) {
-            rotateBoard();
-            turn.setText(playerTwo.getDisplayName() + "'s Turn");
-            currentTurn = playerTwo;
-        } else {
-            rotateBoard();
-            turn.setText(playerOne.getDisplayName() + "'s Turn");
-            currentTurn = playerOne;
-        }
-    }
-
-    public boolean validSelection(JButton piece) {
-        String type = (String) piece.getClientProperty("type");
-        String typeEnding = type.substring(type.length() - 5);
-
-        if (typeEnding.charAt(0) == 'w' && currentTurn == playerOne) {
-            return true;
-        } else if (typeEnding.charAt(0) == 'b' && currentTurn == playerTwo) {
-            return true;
-        }
-
-        return false;
-
-    }
-
     public JButton getButton(int row, int col) {
         return (JButton) board.getComponent(row * 8 + col);
     }
 
-    public void setPossibleDeath(JButton space) {
-        String pieceType = (String) space.getClientProperty("type");
-        int underscoreIndex = pieceType.indexOf('_');
-        String isolatedType = pieceType.substring(0, underscoreIndex);
-        String colorType = pieceType.substring(underscoreIndex+1);
-        ImageIcon deathIcon = null;
 
-        if (isolatedType.equalsIgnoreCase("king")) {
-            if (colorType.equalsIgnoreCase("b")) {
-                deathIcon = new ImageIcon(getClass().getResource("d_king_b.png"));
-            } else {
-                deathIcon = new ImageIcon(getClass().getResource("d_king_w.png"));
-            }
-        } else if (isolatedType.equalsIgnoreCase("queen")){
-            if (colorType.equalsIgnoreCase("b")) {
-                deathIcon = new ImageIcon(getClass().getResource("d_queen_b.png"));
-            } else {
-                deathIcon = new ImageIcon(getClass().getResource("d_queen_w.png"));
-            }
-        } else if (isolatedType.equalsIgnoreCase("bishop")){
-            if (colorType.equalsIgnoreCase("b")) {
-                deathIcon = new ImageIcon(getClass().getResource("d_bishop_b.png"));
-            } else {
-                deathIcon = new ImageIcon(getClass().getResource("d_bishop_w.png"));
-            }
-        } else if (isolatedType.equalsIgnoreCase("rook")){
-            if (colorType.equalsIgnoreCase("b")) {
-                deathIcon = new ImageIcon(getClass().getResource("d_rook_b.png"));
-            } else {
-                deathIcon = new ImageIcon(getClass().getResource("d_rook_w.png"));
-            }
-        } else if (isolatedType.equalsIgnoreCase("knight")){
-            if (colorType.equalsIgnoreCase("b")) {
-                deathIcon = new ImageIcon(getClass().getResource("d_knight_b.png"));
-            } else {
-                deathIcon = new ImageIcon(getClass().getResource("d_knight_w.png"));
-            }
-        } else if (isolatedType.equalsIgnoreCase("pawn")){
-            if (colorType.equalsIgnoreCase("b")) {
-                deathIcon = new ImageIcon(getClass().getResource("d_pawn_b.png"));
-            } else {
-                deathIcon = new ImageIcon(getClass().getResource("d_pawn_w.png"));
-            }
+    public boolean isUserColor(ChessPiece piece) {
+        if (chessMatch.getCurrentPlayer() == players.get(0)) {
+            return piece.getColor().equals("white");
+        } else {
+            return piece.getColor().equals("black");
         }
-
-        Image deathResize = deathIcon.getImage();
-        deathResize = deathResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-        space.setIcon(new ImageIcon(deathResize));
-
-        board.revalidate();
-        board.repaint();
     }
 
+    public void clearColors() {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                JButton boardSpace = (JButton) board.getComponent(row * 8 + col);
+                boardSpace.setBackground(null);
+            }
+        }
+    }
 
-    public void addPieceToBoard(String pieceName) {
-        ImageIcon icon = new ImageIcon(getClass().getResource(pieceName));
-        Image resize = icon.getImage();
-        resize = resize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-        JButton space = new JButton(new ImageIcon(resize));
+    public void highlightMoves(ChessPiece spaceType) {
+        ChessPiece originalPiece = (ChessPiece) selected.getClientProperty("type");
+        Position originalPos = originalPiece.getPosition();
+
+        clearColors();
+        List<Position> possibleMoves = spaceType.moves(spaceType.getPosition(), chessMatch.getPieceBoard());
+        for (Position pos: possibleMoves) {
+            if (chessMatch.validateMove(new ChessMove(originalPos, pos))) {
+                JButton possibleSpace = (JButton) board.getComponent(pos.getRow() * 8 + pos.getColumn());
+
+                ImageIcon highlight;
+                ChessPiece possiblePiece = (ChessPiece) possibleSpace.getClientProperty("type");
+                if (possiblePiece != null) {
+                    highlight = new ImageIcon(getClass().getResource(possiblePiece.getDeathSprite()));
+                } else {
+                    highlight = new ImageIcon(getClass().getResource("highlight.png"));
+                }
+
+                Image highlightResize = highlight.getImage();
+                highlightResize = highlightResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+                Icon highlightIcon = new ImageIcon(highlightResize);
+                possibleSpace.setIcon(highlightIcon);
+            }
+        }
+    }
+
+    public void addToDeaths(ChessPiece piece, JButton deathSpace) {
+        if (piece.getColor().equals("white")) {
+            wDead.add(deathSpace);
+            wDead.revalidate();
+            wDead.repaint();
+        } else {
+            bDead.add(deathSpace);
+            bDead.revalidate();
+            bDead.repaint();
+        }
+    }
+
+    public void addPieceToBoard(ChessPiece pieceType) {
+
+        ImageIcon icon;
+        JButton space = null;
+        Image resize = null;
+
+        if (pieceType != null) {
+            icon = new ImageIcon(getClass().getResource(pieceType.getSprite()));
+            resize = icon.getImage();
+            resize = resize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+            space = new JButton(new ImageIcon(resize));
+            space.putClientProperty("type", pieceType);
+        } else {
+            icon = new ImageIcon(getClass().getResource("whitespace.png"));
+            resize = icon.getImage();
+            resize = resize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+            space = new JButton(new ImageIcon(resize));
+            space.putClientProperty("type", null);
+        }
 
         int spaceCount = board.getComponentCount();
-
-        space.putClientProperty("row", spaceCount/8);
-        space.putClientProperty("col", spaceCount%8);
-
-
+        space.putClientProperty("row", spaceCount / 8);
+        space.putClientProperty("col", spaceCount % 8);
         icon = new ImageIcon(resize);
         space.setIcon(icon);
 
+        JButton finalSpace = space;
         space.addActionListener(e -> {
             {
-                String type = (String) space.getClientProperty("type");
+                ChessPiece spaceType = (ChessPiece) finalSpace.getClientProperty("type");
                 if (selected == null) {
-                    if (!type.equals("whitespace.png")) {
-                        selected = space;
-                        String currentType = (String) space.getClientProperty("type");
-                        int underscoreIndex = currentType.indexOf('_');
-                        currentType = currentType.substring(0, underscoreIndex).toUpperCase();
-                        currentPiece.setText("Current: " + currentType);
-
-                        space.setBackground(Color.CYAN);
-
-                        Position currentPos = new Position((Integer) selected.getClientProperty("row"), (Integer) selected.getClientProperty("col"));
-
-                        if (currentType.equalsIgnoreCase("BISHOP")) {
-                            Bishop bishop = new Bishop("black", currentPos);
-                            List<Position> possibleMoves = bishop.moves(currentPos);
-
-                            for (Position pos: possibleMoves) {
-                                JButton possibleSpace = getButton(pos.getRow(), pos.getColumn());
-                                if (possibleSpace.getClientProperty("type").equals("whitespace.png")) {
-                                    possibleSpace.setBackground(Color.CYAN);
-                                } else {
-                                    setPossibleDeath(possibleSpace);
-                                }
-                            }
-
-                        }
+                    if (spaceType != null && isUserColor(spaceType)) {
+                        selected = finalSpace;
+                        currentPiece.setText("Current: " + selected.getClientProperty("type").toString());
+                        selected.setBackground(Color.CYAN);
+                        highlightMoves(spaceType);
                     }
-                } else {
-                    if (type.equals("whitespace.png")) {
-                        if (validSelection(selected)) {
-                            Icon tempIcon = selected.getIcon();
-                            String tempType = (String) selected.getClientProperty("type");
-
-                            selected.setIcon(space.getIcon());
-                            selected.putClientProperty("type", space.getClientProperty("type"));
-
-                            space.setIcon(tempIcon);
-                            space.putClientProperty("type", tempType);
-
-                            selected.setBackground(null);
-                            selected = null;
-                            currentPiece.setText("");
-                            switchTurn(currentTurn);
-                        }
-
+                }
+                if (spaceType != null) {
+                    // if current presses on another piece of their own color
+                    if (isUserColor(spaceType)) {
+                        selected.setBackground(null);
+                        selected = finalSpace;
+                        currentPiece.setText("Current: " + selected.getClientProperty("type").toString());
+                        selected.setBackground(Color.CYAN);
+                        boardRefresh();
+                        highlightMoves(spaceType);
                     } else {
 
-                        if (validSelection(space)) {
-                            selected.setBackground(null);
+                        if (selected != null) {
+                            ChessPiece originalPiece = (ChessPiece) selected.getClientProperty("type");
+                            Position originalPos = originalPiece.getPosition();
 
-                            selected = space;
-
-                            String currentType = (String) space.getClientProperty("type");
-                            int underscoreIndex = currentType.indexOf('_');
-                            currentType = currentType.substring(0, underscoreIndex).toUpperCase();
-                            currentPiece.setText("Current: " + currentType);
-
-                            space.setBackground(Color.BLUE);
-                        } else if (validSelection(selected)) {
-                            JButton dead = new JButton(space.getIcon());
-                            dead.setOpaque(true);
-                            dead.setContentAreaFilled(false);
-                            dead.setBorderPainted(false);
-
-                            String pieceType = (String) space.getClientProperty("type");
-                            String deadType = pieceType.substring(type.length() - 5);
-                            if (deadType.charAt(0) == 'w') {
-                                wDead.revalidate();
-                                wDead.repaint();
-                                wDead.add(dead);
-                            } else {
-                                bDead.revalidate();
-                                bDead.repaint();
-                                bDead.add(dead);
+                            JButton targetSpace = (JButton) board.getComponent((int) finalSpace.getClientProperty("row") * 8 + (int) finalSpace.getClientProperty("col"));
+                            ChessPiece target = (ChessPiece) targetSpace.getClientProperty("type");
+                            if (chessMatch.makeMove(currentTurn, new ChessMove(originalPos, target.getPosition()))) {
+                                boardRefresh();
+                                ImageIcon deathIcon = new ImageIcon(getClass().getResource(target.getSprite()));
+                                Image deathResize = deathIcon.getImage();
+                                deathResize = deathResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+                                JButton deathSpace = new JButton(new ImageIcon(deathResize));
+                                deathSpace.putClientProperty("type", pieceType);
+                                deathIcon = new ImageIcon(deathResize);
+                                deathSpace.setIcon(deathIcon);
+                                addToDeaths(target, deathSpace);
                             }
-
-                            space.setIcon(selected.getIcon());
-                            space.putClientProperty("type", (String) selected.getClientProperty("type"));
-
-                            ImageIcon clear = new ImageIcon(getClass().getResource("whitespace.png"));
-                            Image clearResize = clear.getImage();
-                            clearResize = clearResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-
-                            selected.setIcon(new ImageIcon(clearResize));
-                            selected.putClientProperty("type", "whitespace.png");
-
                             selected.setBackground(null);
                             selected = null;
-                            currentPiece.setText("");
-
-                            if (pieceType.substring(0, 4).equalsIgnoreCase("king")) {
-                                turn.setText("Game over.");
-                                currentPiece.setText("");
-                            }
-
-                            switchTurn(currentTurn);
                         }
+
+                    }
+
+                } else {
+                    if (selected != null) {
+                        ChessPiece originalPiece = (ChessPiece) selected.getClientProperty("type");
+                        Position originalPos = originalPiece.getPosition();
+
+                        if (chessMatch.makeMove(currentTurn, new ChessMove(originalPos, new Position((int) finalSpace.getClientProperty("row"), (int) finalSpace.getClientProperty("col"))))) {
+                            boardRefresh();
+                        }
+                        selected.setBackground(null);
+                        selected = null;
                     }
                 }
             }
         });
 
-        space.putClientProperty("type", pieceName);
         board.add(space);
     }
 

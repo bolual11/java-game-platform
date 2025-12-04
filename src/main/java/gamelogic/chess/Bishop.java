@@ -10,32 +10,73 @@ public class Bishop extends ChessPiece {
     }
 
     @Override
-    public List<Position> moves(Position pos) {
+    public List<Position> moves(Position pos, ChessPiece[][] board) {
         List<Position> validMoves = new ArrayList<>();
 
         int row = pos.getRow();
         int col = pos.getColumn();
 
-        // Move up-right
-        for (int r = row + 1, c = col + 1; r < 8 && c < 8; r++, c++) {
-            validMoves.add(new Position(r, c));
-        }
-
-        // Move up-left
-        for (int r = row + 1, c = col - 1; r < 8 && c >= 0; r++, c--) {
-            validMoves.add(new Position(r, c));
-        }
-
-        // Move down-right
+        // Up-right
         for (int r = row - 1, c = col + 1; r >= 0 && c < 8; r--, c++) {
-            validMoves.add(new Position(r, c));
+            if (!addSquareOrStop(validMoves, board, r, c)) break;
         }
 
-        // Move down-left
+        // Up-left
         for (int r = row - 1, c = col - 1; r >= 0 && c >= 0; r--, c--) {
-            validMoves.add(new Position(r, c));
+            if (!addSquareOrStop(validMoves, board, r, c)) break;
+        }
+
+        // Down-right
+        for (int r = row + 1, c = col + 1; r < 8 && c < 8; r++, c++) {
+            if (!addSquareOrStop(validMoves, board, r, c)) break;
+        }
+
+        // Down-left
+        for (int r = row + 1, c = col - 1; r < 8 && c >= 0; r++, c--) {
+            if (!addSquareOrStop(validMoves, board, r, c)) break;
         }
 
         return validMoves;
+    }
+
+    private boolean addSquareOrStop(List<Position> moves,
+                                    ChessPiece[][] board,
+                                    int r, int c) {
+        ChessPiece target = board[r][c];
+
+        if (target == null) {
+            moves.add(new Position(r, c));
+            return true;
+        }
+
+        if (!target.getColor().equalsIgnoreCase(this.getColor())) {
+            moves.add(new Position(r, c));
+        }
+
+        return false;
+    }
+
+
+    @Override
+    public String getSprite() {
+        if(this.color.equalsIgnoreCase("white")) {
+            return "bishop_w.png";
+        }
+
+        return "bishop_b.png";
+    }
+
+    @Override
+    public String getDeathSprite() {
+        if (this.color.equalsIgnoreCase("white")) {
+            return "d_bishop_w.png";
+        }
+
+        return "d_bishop_b.png";
+    }
+
+    @Override
+    public String toString() {
+        return "Bishop";
     }
 }

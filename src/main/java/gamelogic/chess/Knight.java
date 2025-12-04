@@ -18,7 +18,7 @@ public class Knight extends ChessPiece {
     }
 
     @Override
-    public List<Position> moves(Position pos) {
+    public List<Position> moves(Position pos, ChessPiece[][] board) {
         List<Position> validMoves = new ArrayList<>();
 
         int row = pos.getRow();
@@ -35,6 +35,29 @@ public class Knight extends ChessPiece {
         }
 
         return validMoves;
+    }
+
+    @Override
+    public String getSprite() {
+        if(this.color.equalsIgnoreCase("white")) {
+            return "knight_w.png";
+        }
+
+        return "knight_b.png";
+    }
+
+    @Override
+    public String getDeathSprite() {
+        if (this.color.equalsIgnoreCase("white")) {
+            return "d_knight_w.png";
+        }
+
+        return "d_knight_b.png";
+    }
+
+    @Override
+    public String toString() {
+        return "Knight";
     }
 }
 

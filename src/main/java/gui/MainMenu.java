@@ -4,6 +4,7 @@ import gameplatform.profile_and_authentication.AuthenticationManager;
 import gameplatform.profile_and_authentication.UserDatabaseStub;
 import gameplatform.profile_and_authentication.User;
 //import gui.chess.Chess;
+import gui.chess.Chess;
 import gui.tictactoe.TicTacToe;
 
 import javax.swing.*;

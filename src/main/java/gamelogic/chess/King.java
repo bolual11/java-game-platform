@@ -22,7 +22,7 @@ public class King extends ChessPiece {
 
     // King moves only 1 square in any direction
     @Override
-    public List<Position> moves(Position pos) {
+    public List<Position> moves(Position pos, ChessPiece[][] board) {
         List<Position> validMoves = new ArrayList<>();
 
         int row = pos.getRow();
@@ -41,5 +41,28 @@ public class King extends ChessPiece {
         }
 
         return validMoves;
+    }
+
+    @Override
+    public String getSprite() {
+        if(this.color.equalsIgnoreCase("white")) {
+            return "king_w.png";
+        }
+
+        return "king_b.png";
+    }
+
+    @Override
+    public String getDeathSprite() {
+        if (this.color.equalsIgnoreCase("white")) {
+            return "d_king_w.png";
+        }
+
+        return "d_king_b.png";
+    }
+
+    @Override
+    public String toString() {
+        return "King";
     }
 }
