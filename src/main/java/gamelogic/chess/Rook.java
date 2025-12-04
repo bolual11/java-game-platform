@@ -39,4 +39,27 @@ public class Rook extends ChessPiece {
 
         return validMoves;
     }
+
+    @Override
+    public String getSprite() {
+        if(this.color.equalsIgnoreCase("white")) {
+            return "rook_w.png";
+        }
+
+        return "rook_b.png";
+    }
+
+    @Override
+    public String getDeathSprite() {
+        if (this.color.equalsIgnoreCase("white")) {
+            return "d_rook_w.png";
+        }
+
+        return "d_rook_b.png";
+    }
+
+    @Override
+    public String toString() {
+        return "Rook";
+    }
 }

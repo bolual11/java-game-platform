@@ -38,4 +38,27 @@ public class Bishop extends ChessPiece {
 
         return validMoves;
     }
+
+    @Override
+    public String getSprite() {
+        if(this.color.equalsIgnoreCase("white")) {
+            return "bishop_w.png";
+        }
+
+        return "bishop_b.png";
+    }
+
+    @Override
+    public String getDeathSprite() {
+        if (this.color.equalsIgnoreCase("white")) {
+            return "d_bishop_w.png";
+        }
+
+        return "d_bishop_b.png";
+    }
+
+    @Override
+    public String toString() {
+        return "Bishop";
+    }
 }

@@ -42,4 +42,27 @@ public class King extends ChessPiece {
 
         return validMoves;
     }
+
+    @Override
+    public String getSprite() {
+        if(this.color.equalsIgnoreCase("white")) {
+            return "king_w.png";
+        }
+
+        return "king_b.png";
+    }
+
+    @Override
+    public String getDeathSprite() {
+        if (this.color.equalsIgnoreCase("white")) {
+            return "d_king_w.png";
+        }
+
+        return "d_king_b.png";
+    }
+
+    @Override
+    public String toString() {
+        return "King";
+    }
 }
