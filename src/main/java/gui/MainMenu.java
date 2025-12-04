@@ -256,4 +256,9 @@ public class MainMenu extends JFrame {
             JFrame profile = new ViewProfile(currentUser.getUsername(), currentUser.getEmail());
 
     });
+
+        searchProfilesBtn.addActionListener(event -> {
+            JFrame search = new Search(db);
+
+        });
 }}

@@ -77,9 +77,9 @@ public class UserDatabaseStub {
         return usersByUsername.containsKey(username);
     }
 
-    /*
-     *  Checks if an email is already registered
-     * */
+//    /*
+//     *  Checks if an email is already registered
+//     * */
     public boolean emailExists(String email) {
         return usersByEmail.containsKey(email);
     }
