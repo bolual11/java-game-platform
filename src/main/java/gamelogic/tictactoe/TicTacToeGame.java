@@ -7,24 +7,27 @@ import gamelogic.Player;
 import matchmaking.GameType;
 import matchmaking.Match;
 
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class TicTacToeGame extends Game {
     private final int size = 3;
     private char[][] board;
-
-    private List<int[]> winningLine = new ArrayList<>();
+    private List<int[]> winningLine = new ArrayList<>();    // dynamic array of int[] elements, each representing a coordinate
+    private final List<Player> players;     // reference to the players list that's inherited from Game
     private int currentPlayerIndex = 0;
     private Player winner = null;
 
-    public TicTacToeGame(Match match, GameType type, List<Player> players) {
+
+    public TicTacToeGame(Match match, List<Player> players) {
         super(match, GameType.TICTACTOE, players, 3, 3);
+        this.players = players;
+        this.board = new char[size][size];  // allocate the 3x3 board
     }
 
     @Override
     public void initializeGame(){
+        // fill the board with all empty spaces
         for (int i = 0; i < size; i++){
             for (int j = 0; j < size; j++){
                 board[i][j] = ' ';
@@ -57,10 +60,12 @@ public class TicTacToeGame extends Game {
         }
 
         // ensure that the cell is empty
-        return board[row][col] == 0;
+        return board[row][col] == ' ';
     }
 
+    @Override
     public boolean makeMove(Player player, Move move){
+        // if the move was invalid, don't execute it
         if (!validateMove(move)){
             return false;
         }
@@ -96,7 +101,8 @@ public class TicTacToeGame extends Game {
 
         // check all the rows
         for (int i = 0; i < 3; i++) {
-            if (board[i][0] != 0 && board[i][0] == board[i][1] && board[i][1] == board[i][2]) {
+            // check that the first cell is not empty, and that the other two cells match the first
+            if (board[i][0] != ' ' && board[i][0] == board[i][1] && board[i][1] == board[i][2]) {
                 winningLine.add(new int[] {i, 0});
                 winningLine.add(new int[] {i, 1});
                 winningLine.add(new int[] {i, 2});
@@ -106,7 +112,7 @@ public class TicTacToeGame extends Game {
 
         // check all the columns
         for (int j = 0; j < 3; j++) {
-            if (board[0][j] != 0 && board[0][j] == board[1][j] && board[1][j] == board[2][j]) {
+            if (board[0][j] != ' ' && board[0][j] == board[1][j] && board[1][j] == board[2][j]) {
                 winningLine.add(new int[] {0, j});
                 winningLine.add(new int[] {1, j});
                 winningLine.add(new int[] {2, j});
@@ -114,16 +120,16 @@ public class TicTacToeGame extends Game {
             }
         }
 
-        // check the main diagonal
-        if (board[0][0] != 0 && board[0][0] == board[1][1] && board[1][1] == board[2][2]) {
+        // check the main diagonal: [0,0], [1,1], [2,2]
+        if (board[0][0] != ' ' && board[0][0] == board[1][1] && board[1][1] == board[2][2]) {
             winningLine.add(new int[] {0, 0});
             winningLine.add(new int[] {1, 1});
             winningLine.add(new int[] {2, 2});
             return true;
         }
 
-        // check the anti-diagonal
-        if (board[0][2] != 0 && board[0][2] == board[1][1] && board[1][1] == board[2][0]) {
+        // check the anti-diagonal: [0,2], [1,1], [2,0]
+        if (board[0][2] != ' ' && board[0][2] == board[1][1] && board[1][1] == board[2][0]) {
             winningLine.add(new int[] {0, 2});
             winningLine.add(new int[] {1, 1});
             winningLine.add(new int[] {2, 0});
@@ -139,10 +145,11 @@ public class TicTacToeGame extends Game {
             return false;
         }
 
+        // check if any cell is still empty
         for (int i = 0; i < size; i++){
             for (int j = 0; j < size; j++){
-                if (board[i][j] == 0){
-                    return false;
+                if (board[i][j] == ' '){
+                    return false;       // an empty cell was found so the round is not over
                 }
             }
         }
@@ -151,13 +158,14 @@ public class TicTacToeGame extends Game {
 
     @Override
     public void switchTurns() {
-        // currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
+        // cycle between the two player indices (0 and 1)
+        // ex) (1 + 1) % 2 = 0   (switches from player 2 to player 1)
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
     }
 
     @Override
     public Player getCurrentPlayer() {
-        // return players.get(currentPlayerIndex);
-        return null;
+        return players.get(currentPlayerIndex);
     }
 
     @Override
