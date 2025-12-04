@@ -151,12 +151,13 @@ public class TicTacToeGame extends Game {
 
     @Override
     public void switchTurns() {
-        currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
+        // currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
     }
 
     @Override
     public Player getCurrentPlayer() {
-        return players.get(currentPlayerIndex);
+        // return players.get(currentPlayerIndex);
+        return null;
     }
 
     @Override

@@ -80,4 +80,27 @@ public class Queen extends ChessPiece {
         return false;
     }
 
+    @Override
+    public String getSprite() {
+        if(this.color.equalsIgnoreCase("white")) {
+            return "queen_w.png";
+        }
+
+        return "queen_b.png";
+    }
+
+    @Override
+    public String getDeathSprite() {
+        if (this.color.equalsIgnoreCase("white")) {
+            return "d_queen_w.png";
+        }
+
+        return "d_queen_b.png";
+    }
+
+    @Override
+    public String toString() {
+        return "Queen";
+    }
+
 }

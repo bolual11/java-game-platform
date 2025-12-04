@@ -146,20 +146,23 @@ public class Chess extends JFrame implements ActionListener {
         Position originalPos = originalPiece.getPosition();
 
         clearColors();
-        List<Position> possibleMoves = spaceType.moves(spaceType.getPosition());
+        List<Position> possibleMoves = spaceType.moves(spaceType.getPosition(), chessMatch.getPieceBoard());
         for (Position pos: possibleMoves) {
             if (chessMatch.validateMove(new ChessMove(originalPos, pos))) {
                 JButton possibleSpace = (JButton) board.getComponent(pos.getRow() * 8 + pos.getColumn());
-                possibleSpace.setBackground(Color.CYAN);
 
+                ImageIcon highlight;
                 ChessPiece possiblePiece = (ChessPiece) possibleSpace.getClientProperty("type");
                 if (possiblePiece != null) {
-                    ImageIcon possibleDeath = new ImageIcon(getClass().getResource(possiblePiece.getDeathSprite()));
-                    Image possibleResize = possibleDeath.getImage();
-                    possibleResize = possibleResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-                    Icon deathIcon = new ImageIcon(possibleResize);
-                    possibleSpace.setIcon(deathIcon);
+                    highlight = new ImageIcon(getClass().getResource(possiblePiece.getDeathSprite()));
+                } else {
+                    highlight = new ImageIcon(getClass().getResource("highlight.png"));
                 }
+
+                Image highlightResize = highlight.getImage();
+                highlightResize = highlightResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+                Icon highlightIcon = new ImageIcon(highlightResize);
+                possibleSpace.setIcon(highlightIcon);
             }
         }
     }

@@ -56,5 +56,28 @@ public class Pawn extends ChessPiece {
         return validMoves;
     }
 
+    @Override
+    public String getSprite() {
+        if(this.color.equalsIgnoreCase("white")) {
+            return "pawn_w.png";
+        }
+
+        return "pawn_b.png";
+    }
+
+    @Override
+    public String getDeathSprite() {
+        if (this.color.equalsIgnoreCase("white")) {
+            return "d_pawn_w.png";
+        }
+
+        return "d_pawn_b.png";
+    }
+
+    @Override
+    public String toString() {
+        return "Pawn";
+    }
+
 }
 
