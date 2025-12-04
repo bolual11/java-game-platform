@@ -79,7 +79,7 @@ public class ChessGame extends Game {
         }
 
         // Check if the destination is one of the piece's allowed moves
-        List<Position> possibleMoves = piece.moves(from);
+        List<Position> possibleMoves = piece.moves(from, pieces);
         boolean found = false;
         for (Position p : possibleMoves) {
             if (p.getRow() == to.getRow() && p.getColumn() == to.getColumn()) {

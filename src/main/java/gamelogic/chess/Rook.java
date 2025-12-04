@@ -11,55 +11,56 @@ public class Rook extends ChessPiece {
 
     // Moves horizontally or vertically any number of squares
     @Override
-    public List<Position> moves(Position pos) {
+    public List<Position> moves(Position pos, ChessPiece[][] board) {
         List<Position> validMoves = new ArrayList<>();
 
         int row = pos.getRow();
         int col = pos.getColumn();
 
-        // Move up
-        for (int r = row + 1; r < 8; r++) {
-            validMoves.add(new Position(r, col));
-        }
-
-        // Move down
+        // Up
         for (int r = row - 1; r >= 0; r--) {
-            validMoves.add(new Position(r, col));
+            if (!addSquareOrStop(validMoves, board, r, col)) break;
         }
 
-        // Move right
-        for (int c = col + 1; c < 8; c++) {
-            validMoves.add(new Position(row, c));
+        // Down
+        for (int r = row + 1; r < 8; r++) {
+            if (!addSquareOrStop(validMoves, board, r, col)) break;
         }
 
-        // Move left
+        // Left
         for (int c = col - 1; c >= 0; c--) {
-            validMoves.add(new Position(row, c));
+            if (!addSquareOrStop(validMoves, board, row, c)) break;
+        }
+
+        // Right
+        for (int c = col + 1; c < 8; c++) {
+            if (!addSquareOrStop(validMoves, board, row, c)) break;
         }
 
         return validMoves;
     }
 
-    @Override
-    public String getSprite() {
-        if(this.color.equalsIgnoreCase("white")) {
-            return "rook_w.png";
+    /**
+     * If square (r,c) is:
+     *  - empty: add it and keep going
+     *  - enemy piece: add it and stop
+     *  - own piece: stop, don't add
+     */
+    private boolean addSquareOrStop(List<Position> moves,
+                                    ChessPiece[][] board,
+                                    int r, int c) {
+        ChessPiece target = board[r][c];
+
+        if (target == null) {
+            moves.add(new Position(r, c));
+            return true; // keep going
         }
 
-        return "rook_b.png";
-    }
-
-    @Override
-    public String getDeathSprite() {
-        if (this.color.equalsIgnoreCase("white")) {
-            return "d_rook_w.png";
+        if (!target.getColor().equalsIgnoreCase(this.getColor())) {
+            moves.add(new Position(r, c)); // capture
         }
 
-        return "d_rook_b.png";
+        return false; // stop either way
     }
 
-    @Override
-    public String toString() {
-        return "Rook";
-    }
 }
