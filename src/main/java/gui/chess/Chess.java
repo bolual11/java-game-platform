@@ -224,39 +224,44 @@ public class Chess extends JFrame implements ActionListener {
                         selected = finalSpace;
                         currentPiece.setText("Current: " + selected.getClientProperty("type").toString());
                         selected.setBackground(Color.CYAN);
+                        boardRefresh();
                         highlightMoves(spaceType);
                     } else {
 
-                        ChessPiece originalPiece = (ChessPiece) selected.getClientProperty("type");
-                        Position originalPos = originalPiece.getPosition();
+                        if (selected != null) {
+                            ChessPiece originalPiece = (ChessPiece) selected.getClientProperty("type");
+                            Position originalPos = originalPiece.getPosition();
 
-                        JButton targetSpace = (JButton) board.getComponent((int) finalSpace.getClientProperty("row") * 8 + (int) finalSpace.getClientProperty("col"));
-                        ChessPiece target = (ChessPiece) targetSpace.getClientProperty("type");
-                        if (chessMatch.makeMove(currentTurn, new ChessMove(originalPos, target.getPosition()))) {
-                            boardRefresh();
-                            ImageIcon deathIcon = new ImageIcon(getClass().getResource(target.getSprite()));
-                            Image deathResize = deathIcon.getImage();
-                            deathResize = deathResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-                            JButton deathSpace = new JButton(new ImageIcon(deathResize));
-                            deathSpace.putClientProperty("type", pieceType);
-                            deathIcon = new ImageIcon(deathResize);
-                            deathSpace.setIcon(deathIcon);
-                            addToDeaths(target, deathSpace);
+                            JButton targetSpace = (JButton) board.getComponent((int) finalSpace.getClientProperty("row") * 8 + (int) finalSpace.getClientProperty("col"));
+                            ChessPiece target = (ChessPiece) targetSpace.getClientProperty("type");
+                            if (chessMatch.makeMove(currentTurn, new ChessMove(originalPos, target.getPosition()))) {
+                                boardRefresh();
+                                ImageIcon deathIcon = new ImageIcon(getClass().getResource(target.getSprite()));
+                                Image deathResize = deathIcon.getImage();
+                                deathResize = deathResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+                                JButton deathSpace = new JButton(new ImageIcon(deathResize));
+                                deathSpace.putClientProperty("type", pieceType);
+                                deathIcon = new ImageIcon(deathResize);
+                                deathSpace.setIcon(deathIcon);
+                                addToDeaths(target, deathSpace);
+                            }
+                            selected.setBackground(null);
+                            selected = null;
                         }
-                        selected.setBackground(null);
-                        selected = null;
 
                     }
 
                 } else {
-                    ChessPiece originalPiece = (ChessPiece) selected.getClientProperty("type");
-                    Position originalPos = originalPiece.getPosition();
+                    if (selected != null) {
+                        ChessPiece originalPiece = (ChessPiece) selected.getClientProperty("type");
+                        Position originalPos = originalPiece.getPosition();
 
-                    if (chessMatch.makeMove(currentTurn, new ChessMove(originalPos, new Position((int) finalSpace.getClientProperty("row"), (int) finalSpace.getClientProperty("col"))))) {
-                        boardRefresh();
+                        if (chessMatch.makeMove(currentTurn, new ChessMove(originalPos, new Position((int) finalSpace.getClientProperty("row"), (int) finalSpace.getClientProperty("col"))))) {
+                            boardRefresh();
+                        }
+                        selected.setBackground(null);
+                        selected = null;
                     }
-                    selected.setBackground(null);
-                    selected = null;
                 }
             }
         });
