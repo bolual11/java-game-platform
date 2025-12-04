@@ -24,7 +24,7 @@ public class ViewProfile extends JFrame {
         panel.add(new JLabel(email));
 
         panel.add(new JLabel("Games Played:"));
-        panel.add(new JLabel("0"));   // you can hook this to stats later
+        panel.add(new JLabel("0"));   // can hook this to stats later
 
         panel.add(new JLabel("Wins:"));
         panel.add(new JLabel("0"));
