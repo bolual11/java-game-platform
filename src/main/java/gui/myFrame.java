@@ -139,7 +139,6 @@ public class myFrame extends JFrame implements ActionListener {
 
                 } catch (IllegalArgumentException ex) {
 
-                    // If an exception is thrown -> show the error message
                     messageLabel.setForeground(Color.RED);
                     messageLabel.setText(ex.getMessage());
                 }
