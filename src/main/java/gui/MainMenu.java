@@ -87,7 +87,7 @@ public class MainMenu extends JFrame {
         });
         logoutBtn.addActionListener(e -> {
             this.dispose();
-            JFrame login = new myFrame();
+            JFrame login = new myFrame(auth, db);
         });
         manageAccountBtn.addActionListener(e -> {
             JFrame newWindow = new JFrame("Manage Account");
@@ -182,6 +182,7 @@ public class MainMenu extends JFrame {
                         userLabel.setText("Could not change Username");
                     }
                     else{
+                        userLabel.setText("Successfully changed");
                         db.updateUser(currentUser);
                     }
 
@@ -235,7 +236,7 @@ public class MainMenu extends JFrame {
             deleteAccount.addActionListener(event -> {
                 db.deleteUser(currentUser.getUserId());
                 this.dispose();
-                JFrame loginWindow = new myFrame();
+                JFrame loginWindow = new myFrame(auth, db);
             });
 
 
