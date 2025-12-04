@@ -3,7 +3,7 @@ package gui;
 import gameplatform.profile_and_authentication.AuthenticationManager;
 import gameplatform.profile_and_authentication.UserDatabaseStub;
 import gameplatform.profile_and_authentication.User;
-import gui.chess.Chess;
+//import gui.chess.Chess;
 import gui.tictactoe.TicTacToe;
 
 import javax.swing.*;
@@ -141,10 +141,106 @@ public class MainMenu extends JFrame {
                         passwordLabel.setText("Password Changed");
                     }
                 });
-
                 changePasswordWindow.setLocationRelativeTo(null);
                 changePasswordWindow.setVisible(true);
             });
+
+            changeUsername.addActionListener(event -> {
+                JFrame changeUsernameWindow = new JFrame("Create Account");
+                changeUsernameWindow.setTitle("Change Username");
+                changeUsernameWindow.setSize(300, 300);
+                changeUsernameWindow.setLayout(null);
+                JLabel currentUserLabel = new JLabel("Current: ");
+                currentUserLabel.setBounds(20, 30, 100, 30);
+                changeUsernameWindow.add(currentUserLabel);
+                JTextField currentUserField = new JTextField();
+                currentUserField.setBounds(90, 30, 150, 30);
+                changeUsernameWindow.add(currentUserField);
+                JLabel newUser = new JLabel("New: ");
+                newUser.setBounds(20, 70, 100, 30);
+                changeUsernameWindow.add(newUser);
+                JTextField newUserField = new JTextField();
+                newUserField.setBounds(90, 70, 150, 30);
+                changeUsernameWindow.add(newUserField);
+
+                JLabel userLabel = new JLabel("");
+                userLabel.setBounds(90, 100, 200, 30);
+                userLabel.setForeground(Color.BLACK); // you can change color
+                changeUsernameWindow.add(userLabel);
+
+                JButton changeButton2 = new JButton("Change Username");
+                changeButton2.setBounds(90, 130, 150, 30);
+                changeButton2.setPreferredSize(new Dimension(200, 30));
+
+                changeUsernameWindow.add(changeButton2);
+                changeButton2.addActionListener(event1 -> {
+                    String currentUsername= currentUserField.getText();
+                    String newUsername = newUserField.getText();
+                    boolean update = currentUser.setUsername(newUsername);
+                    if(!update){
+                        userLabel.setText("Could not change Username");
+                    }
+                    else{
+                        db.updateUser(currentUser);
+                    }
+
+                });
+                changeUsernameWindow.setVisible(true);
+            });
+
+            changeEmail.addActionListener(event -> {
+                JFrame changeEmailWindow = new JFrame("Create Account");
+                changeEmailWindow.setTitle("Change Email");
+                changeEmailWindow.setSize(300, 300);
+                changeEmailWindow.setLayout(null);
+                JLabel currentEmailLabel = new JLabel("Current: ");
+                currentEmailLabel.setBounds(20, 30, 100, 30);
+                changeEmailWindow.add(currentEmailLabel);
+                JTextField currentEmailField = new JTextField();
+                currentEmailField.setBounds(90, 30, 150, 30);
+                changeEmailWindow.add(currentEmailField);
+                JLabel newEmailLabel = new JLabel("New: ");
+                newEmailLabel.setBounds(20, 70, 100, 30);
+                changeEmailWindow.add(newEmailLabel);
+                JTextField newEmailField = new JTextField();
+                newEmailField.setBounds(90, 70, 150, 30);
+                changeEmailWindow.add(newEmailField);
+
+                JLabel emailLabel = new JLabel("");
+                emailLabel.setBounds(90, 100, 200, 30);
+                emailLabel.setForeground(Color.BLACK); // you can change color
+                changeEmailWindow.add(emailLabel);
+
+                JButton changeEmailButton2 = new JButton("Change Email");
+                changeEmailButton2.setBounds(90, 130, 150, 30);
+                changeEmailButton2.setPreferredSize(new Dimension(200, 30));
+
+                changeEmailWindow.add(changeEmailButton2);
+                changeEmailButton2.addActionListener(event1 -> {
+                    String currentEmail= currentEmailField.getText();
+                    String newEmail = newEmailField.getText();
+                    boolean update = currentUser.setEmail(newEmail);
+                    if(!update){
+                        emailLabel.setText("Could not change Username");
+                    }
+                    else{
+                        db.updateUser(currentUser);
+                    }
+
+                });
+                changeEmailWindow.setVisible(true);
+            });
+            deleteAccount.addActionListener(event -> {
+                db.deleteUser(currentUser.getUserId());
+                this.dispose();
+                JFrame loginWindow = new myFrame();
+            });
+
+
+
+
+
+
 
             newWindow.setVisible(true);
 
@@ -152,8 +248,8 @@ public class MainMenu extends JFrame {
 
         });
 
-        viewProfileBtn.addActionListener(e -> {
+        viewProfileBtn.addActionListener(event -> {
             JFrame profile = new ViewProfile(currentUser.getUsername(), currentUser.getEmail());
-        });
-    }
-}
+
+    });
+}}
