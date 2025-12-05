@@ -2,8 +2,12 @@ package gui.chess;
 
 import gamelogic.Player;
 import gamelogic.chess.*;
+import gameplatform.profile_and_authentication.AuthenticationManager;
 import gameplatform.profile_and_authentication.User;
+import gameplatform.profile_and_authentication.UserDatabaseStub;
 import gameplatform.profile_and_authentication.UserProfile;
+import gui.MainMenu;
+import gui.myFrame;
 import matchmaking.GameType;
 import matchmaking.Match;
 
@@ -16,6 +20,10 @@ import java.util.List;
 import java.util.Objects;
 
 public class Chess extends JFrame implements ActionListener {
+
+    private final UserDatabaseStub db;
+    private final AuthenticationManager auth;
+    private final User currentUser;
 
     public JPanel board;
     public JButton selected;
@@ -34,7 +42,11 @@ public class Chess extends JFrame implements ActionListener {
     public Position promotionPosition;
     public HashMap<Player, String> playerNames = new HashMap<>();
 
-    public Chess() {
+    public Chess(UserDatabaseStub db, AuthenticationManager auth, User currentUser) {
+
+        this.db = db;
+        this.auth = auth;
+        this.currentUser = currentUser;
 
         Player white = new Player();
         Player black = new Player();
@@ -303,6 +315,7 @@ public class Chess extends JFrame implements ActionListener {
                                         } else {
                                             chessMatch.setWinner(players.get(1));
                                         }
+                                        JFrame menu = new MainMenu(auth, db, currentUser);
                                         chessMatch.endGame();
                                     }
 

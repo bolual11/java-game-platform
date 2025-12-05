@@ -50,7 +50,7 @@ public class MainMenu extends JFrame {
 
             if (choice == 0) {
                 // Open Chess window
-                new Chess();          // Chess constructor should setVisible(true)
+                new Chess(db, auth, currentUser);          // Chess constructor should setVisible(true)
             } else if (choice == 1) {
                 // Open Tic Tac Toe window
                 new TicTacToe();      // class already calls setVisible(true)
