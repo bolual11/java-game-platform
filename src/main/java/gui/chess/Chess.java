@@ -187,6 +187,28 @@ public class Chess extends JFrame implements ActionListener {
         }
     }
 
+    public boolean promotionAvailable (String pieceColor) {
+        JPanel chosenPanel;
+
+        if (pieceColor.equals("white")) {
+            chosenPanel = wDead;
+        } else {
+            chosenPanel = bDead;
+        }
+
+        for (Component space: chosenPanel.getComponents()) {
+            JButton spaceButton = (JButton) space;
+
+            ChessPiece deadPiece = (ChessPiece) spaceButton.getClientProperty("type");
+            Character promotionChar = (Character) spaceButton.getClientProperty("promotion");
+
+            if (promotionChar != null && deadPiece.getColor().equals(pieceColor)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void addToDeaths(ChessPiece piece, JButton deathSpace) {
         piece.capture();
 
@@ -195,7 +217,7 @@ public class Chess extends JFrame implements ActionListener {
             if (piece instanceof Bishop) {
                 deathSpace.putClientProperty("promotion", 'B');
             } else if (piece instanceof Knight) {
-                deathSpace.putClientProperty("promotion", 'K');
+                deathSpace.putClientProperty("promotion", 'N');
             } else if (piece instanceof Queen) {
                 deathSpace.putClientProperty("promotion", 'Q');
             } else if (piece instanceof Rook) {
@@ -212,20 +234,22 @@ public class Chess extends JFrame implements ActionListener {
                     return;
                 }
 
-                chessMatch.promotePawn(promotionPosition, toPromote.getColor(), (Character) deathSpace.getClientProperty("promotion"));
-                promotion = false;
+                if ((deathSpace.getParent() == wDead && toPromote.getColor().equals("white")) || (deathSpace.getParent() == bDead && toPromote.getColor().equals("black"))) {
+                    chessMatch.promotePawn(promotionPosition, toPromote.getColor(), (Character) deathSpace.getClientProperty("promotion"));
+                    promotion = false;
 
-                ImageIcon promoted = new ImageIcon(getClass().getResource("/" + toPromote.getSprite()));
-                Image promoteResize = promoted.getImage();
-                promoteResize = promoteResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-                Icon resizedPromote = new ImageIcon (promoteResize);
-                deathSpace.setIcon(resizedPromote);
+                    ImageIcon promoted = new ImageIcon(getClass().getResource("/" + toPromote.getSprite()));
+                    Image promoteResize = promoted.getImage();
+                    promoteResize = promoteResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+                    Icon resizedPromote = new ImageIcon(promoteResize);
+                    deathSpace.setIcon(resizedPromote);
 
-                boardRefresh();
-                toPromote = null;
-                promotionPosition = null;
+                    boardRefresh();
+                    toPromote = null;
+                    promotionPosition = null;
 
-                promoteMsg.setText("");
+                    promoteMsg.setText("");
+                }
 
             }
         });
@@ -325,6 +349,16 @@ public class Chess extends JFrame implements ActionListener {
                                         }
                                         chessMatch.endGame();
                                     }
+
+                                    if (originalPiece instanceof Pawn && promotionAvailable(originalPiece.getColor())) {
+                                        if ((int) finalSpace.getClientProperty("row") == 0 || (int) finalSpace.getClientProperty("row") == 7) {
+                                            checkPromotion(originalPiece, new Position((int) finalSpace.getClientProperty("row"), (int) finalSpace.getClientProperty("col")));
+                                        }
+                                    }
+
+                                    boardRefresh();
+                                    turn.setText(playerNames.get(chessMatch.getCurrentPlayer()) + "'s Turn");
+
                                 }
                                 selected.setBackground(null);
                                 selected = null;
@@ -339,8 +373,8 @@ public class Chess extends JFrame implements ActionListener {
                             Position originalPos = originalPiece.getPosition();
 
                             if (chessMatch.makeMove(currentTurn, new ChessMove(originalPos, new Position((int) finalSpace.getClientProperty("row"), (int) finalSpace.getClientProperty("col"))))) {
-                                if (originalPiece instanceof Pawn) {
-                                    if ((int) finalSpace.getClientProperty("row") == 0) {
+                                if (originalPiece instanceof Pawn && promotionAvailable(originalPiece.getColor())) {
+                                    if ((int) finalSpace.getClientProperty("row") == 0 || (int) finalSpace.getClientProperty("row") == 7) {
                                         checkPromotion(originalPiece, new Position((int) finalSpace.getClientProperty("row"), (int) finalSpace.getClientProperty("col")));
                                     }
                                 }
