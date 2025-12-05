@@ -4,6 +4,7 @@ import gameplatform.profile_and_authentication.AuthenticationManager;
 import gameplatform.profile_and_authentication.UserDatabaseStub;
 import gameplatform.profile_and_authentication.User;
 //import gui.chess.Chess;
+import gui.Go.GoGameGUI;
 import gui.chess.Chess;
 import gui.tictactoe.TicTacToe;
 
@@ -34,8 +35,8 @@ public class MainMenu extends JFrame {
         JButton joinMatchBtn = new JButton("Join Match");
 
         joinMatchBtn.addActionListener(e -> {
-            String[] options = {"Chess", "Tic Tac Toe"};
-            // requested assistance from ChatGPT to debug this segment
+            String[] options = {"Chess", "Tic Tac Toe", "Go Game"};
+
             int choice = JOptionPane.showOptionDialog(
                     this,
                     "Which game do you want to play?",
@@ -46,13 +47,17 @@ public class MainMenu extends JFrame {
                     options,
                     options[0]
             );
-            // end here
+
             if (choice == 0) {
                 // Open Chess window
-                new Chess();          // Chess constructor should setVisible(true)
+                new Chess(db, auth, currentUser);
+                this.dispose();// Chess constructor should setVisible(true)
             } else if (choice == 1) {
                 // Open Tic Tac Toe window
                 new TicTacToe();      // class already calls setVisible(true)
+            }
+            else{
+                new GoGameGUI();
             }
             // If user closes dialog (choice == -1): do nothing
         });
