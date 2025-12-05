@@ -1,7 +1,8 @@
 package gamelogic.go;
 
 import gamelogic.*;
-import matchmaking.Match;
+import gamelogic.GoGame.GoGame;
+import gamelogic.GoGame.GoMove;
 
 import java.util.List;
 

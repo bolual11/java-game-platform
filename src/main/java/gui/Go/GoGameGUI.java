@@ -1,7 +1,7 @@
 package gui.Go;
 
-import gamelogic.GoGame;
-import gamelogic.GoMove;
+import gamelogic.GoGame.GoGame;
+import gamelogic.GoGame.GoMove;
 import gamelogic.Player;
 import matchmaking.GameType;
 import matchmaking.Match;
@@ -11,76 +11,72 @@ import java.awt.*;
 
 public class GoGameGUI extends JFrame {
 
+    private final int size = 9; // 9x9 board
     private JButton[][] cells;
-    private JLabel currentPlayerLabel;
-    private JPanel boardPanel;
-
-    private final int size = 9; // 9x9 board for simplicity
 
     private GoGame game;
-    private Player player1 = new Player();
-    private Player player2 = new Player();
+    private Player p1 = new Player();
+    private Player p2 = new Player();
+
+    private JLabel turnLabel;
 
     public GoGameGUI() {
 
-        // --- Setup game logic ---
+        // Backend setup
         game = new GoGame(
-                new Match(GameType.GOGAME, java.util.List.of()),          // empty match
-                GameType.GOGAME,          // must exist in enum
-                java.util.List.of(player1, player2),
+                new Match(GameType.GOGAME, java.util.List.of()),
+                GameType.GOGAME,
+                java.util.List.of(p1, p2),
                 size
         );
-
         game.initializeGame();
 
-        // --- Frame setup ---
+        // Window setup
         setTitle("Go Game");
-        setSize(1400, 900);
-        setLayout(null);
+        setSize(1200, 800);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(null);
 
-        // --- Player label like TicTacToe ---
-        currentPlayerLabel = new JLabel("Player 1's Turn (Black)", SwingConstants.LEFT);
-        currentPlayerLabel.setBounds(100, 50, 300, 50);
-        currentPlayerLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        add(currentPlayerLabel);
+        // Turn label
+        turnLabel = new JLabel("Player 1's Turn (Black)");
+        turnLabel.setFont(new Font("Arial", Font.BOLD, 22));
+        turnLabel.setBounds(80, 40, 350, 40);
+        add(turnLabel);
 
-        // --- PASS BUTTON ---
+        // PASS button
         JButton passBtn = new JButton("PASS");
-        passBtn.setBounds(100, 120, 150, 40);
+        passBtn.setBounds(80, 100, 150, 40);
         passBtn.addActionListener(e -> {
             game.makeMove(game.getCurrentPlayer(), new GoMove(true));
-
             updateTurnLabel();
-
             if (game.checkIfWon()) {
-                JOptionPane.showMessageDialog(this, "Both players passed. Game Over.");
+                JOptionPane.showMessageDialog(this, "Both players passed — Game Over.");
             }
         });
         add(passBtn);
 
-        // --- Board panel ---
-        boardPanel = new JPanel();
+        // Board Panel (grid of buttons)
+        JPanel boardPanel = new JPanel();
         boardPanel.setLayout(new GridLayout(size, size));
-        boardPanel.setBounds(450, 100, 450, 450);
+        boardPanel.setBounds(400, 80, 650, 650);
+        boardPanel.setBackground(new Color(205, 170, 125)); // wood tone
         add(boardPanel);
 
+        // Create buttons for the board
         cells = new JButton[size][size];
 
-        // Font for stone display
-        Font stoneFont = new Font("Arial", Font.BOLD, 20);
-
-        // --- Create buttons ---
         for (int r = 0; r < size; r++) {
             for (int c = 0; c < size; c++) {
 
-                JButton btn = new JButton("");
-                btn.setFont(stoneFont);
+                JButton btn = new JButton();
+                btn.setOpaque(true);
+                btn.setBackground(new Color(205, 170, 125));
+                btn.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
 
                 int row = r;
                 int col = c;
 
-                btn.addActionListener(e -> handleMove(row, col));
+                btn.addActionListener(e -> handleButtonClick(row, col));
 
                 cells[r][c] = btn;
                 boardPanel.add(btn);
@@ -90,15 +86,15 @@ public class GoGameGUI extends JFrame {
         setVisible(true);
     }
 
-    private void handleMove(int r, int c) {
-
+    // When a user clicks a cell
+    private void handleButtonClick(int r, int c) {
         Player current = game.getCurrentPlayer();
         GoMove move = new GoMove(r, c);
 
         boolean ok = game.makeMove(current, move);
 
         if (!ok) {
-            JOptionPane.showMessageDialog(this, "Illegal Move");
+            JOptionPane.showMessageDialog(this, "Illegal move");
             return;
         }
 
@@ -110,36 +106,72 @@ public class GoGameGUI extends JFrame {
         }
     }
 
+    // Update stones on the board
     private void updateBoard() {
         int[][] board = game.getBoardState();
 
         for (int r = 0; r < size; r++) {
             for (int c = 0; c < size; c++) {
 
+                JButton btn = cells[r][c];
+
                 if (board[r][c] == 1) {
-                    cells[r][c].setBackground(Color.BLACK);
-                } else if (board[r][c] == 2) {
-                    cells[r][c].setBackground(Color.WHITE);
-                } else {
-                    cells[r][c].setBackground(null);
+                    // Black stone
+                    btn.setIcon(new StoneIcon(Color.BLACK, 40));
+                }
+                else if (board[r][c] == 2) {
+                    // Red stone
+                    btn.setIcon(new StoneIcon(Color.RED, 40));
+                }
+                else {
+                    btn.setIcon(null); // empty
+                    btn.setBackground(new Color(205, 170, 125));
                 }
             }
         }
     }
 
+    // Updates the top-left label
     private void updateTurnLabel() {
-
-        Player p = game.getCurrentPlayer();
-
-        if (p == null) return;
-
-        if (p == player1) {
-            currentPlayerLabel.setText("Player 1's Turn (Black)");
+        Player cur = game.getCurrentPlayer();
+        if (cur == p1) {
+            turnLabel.setText("Player 1's Turn (Black)");
         } else {
-            currentPlayerLabel.setText("Player 2's Turn (White)");
+            turnLabel.setText("Player 2's Turn (Red)");
         }
     }
 
+
+    // -----------------------------
+    // CIRCLE ICON FOR GO STONES
+    // -----------------------------
+    private static class StoneIcon implements Icon {
+
+        private final int size;
+        private final Color color;
+
+        public StoneIcon(Color color, int size) {
+            this.color = color;
+            this.size = size;
+        }
+
+        @Override
+        public void paintIcon(Component c, Graphics g, int x, int y) {
+            g.setColor(color);
+            g.fillOval(x, y, size, size); // draw circle
+
+            g.setColor(Color.DARK_GRAY);
+            g.drawOval(x, y, size, size); // outline
+        }
+
+        @Override
+        public int getIconWidth() { return size; }
+        @Override
+        public int getIconHeight() { return size; }
+    }
+
+
+    // Launcher
     public static void main(String[] args) {
         SwingUtilities.invokeLater(GoGameGUI::new);
     }
