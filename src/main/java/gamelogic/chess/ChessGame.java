@@ -142,7 +142,7 @@ public class ChessGame extends Game {
         return true;
     }
 
-    private void promotePawn(Position pos, String color, char promotion) {
+    public void promotePawn(Position pos, String color, char promotion) {
         int r = pos.getRow();
         int c = pos.getColumn();
         switch (Character.toUpperCase(promotion)) {
@@ -205,6 +205,10 @@ public class ChessGame extends Game {
         int r = p.getRow();
         int c = p.getColumn();
         return r >= 0 && r < 8 && c >= 0 && c < 8;
+    }
+
+    public void setWinner(Player newWinner) {
+        winner = newWinner;
     }
 
     // Optional: your GUI can use this to know what's on the board
