@@ -21,7 +21,7 @@ public class Main {
        // SwingUtilities.invokeLater(() -> new myFrame(auth, db));
 
 
-        JFrame menu = new MainMenu(auth, db, user);
+        // JFrame menu = new MainMenu(auth, db, user);
 
        //Chess chess = new Chess();
     }
