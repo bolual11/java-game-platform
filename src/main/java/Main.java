@@ -22,7 +22,7 @@ public class Main {
 
         // JFrame menu = new MainMenu(auth, db, user);
 
-        //Chess chess = new Chess();
+        // Chess chess = new Chess();
     }
 }
 
