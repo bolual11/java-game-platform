@@ -11,18 +11,18 @@ import gui.myFrame;
 public class Main {
     public static void main(String[] args) {
         //User user= new User("king", "123456", "king@gmail.com");
-        UserDatabaseStub db = new UserDatabaseStub();
-        AuthenticationManager auth = new AuthenticationManager(db);
-        auth.register("queen", "123456", "queen@gmail.com");
+//        UserDatabaseStub db = new UserDatabaseStub();
+//        AuthenticationManager auth = new AuthenticationManager(db);
+//        auth.register("queen", "123456", "queen@gmail.com");
 
         // Search frame = new Search(db);
         // UserDatabaseStub db = new UserDatabaseStub();
         // AuthenticationManager auth = new AuthenticationManager(db);
-        SwingUtilities.invokeLater(() -> new myFrame(auth, db));
+        // SwingUtilities.invokeLater(() -> new myFrame(auth, db));
 
         // JFrame menu = new MainMenu(auth, db, user);
 
-        //Chess chess = new Chess();
+        Chess chess = new Chess();
     }
 }
 

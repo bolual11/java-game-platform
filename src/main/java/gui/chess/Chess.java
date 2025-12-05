@@ -13,6 +13,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 
 public class Chess extends JFrame implements ActionListener {
 
@@ -173,9 +174,9 @@ public class Chess extends JFrame implements ActionListener {
                 ImageIcon highlight;
                 ChessPiece possiblePiece = (ChessPiece) possibleSpace.getClientProperty("type");
                 if (possiblePiece != null) {
-                    highlight = new ImageIcon(getClass().getResource(possiblePiece.getDeathSprite()));
+                    highlight = new ImageIcon(getClass().getResource("/" + possiblePiece.getDeathSprite()));
                 } else {
-                    highlight = new ImageIcon(getClass().getResource("highlight.png"));
+                    highlight = new ImageIcon(getClass().getResource("/highlight.png"));
                 }
 
                 Image highlightResize = highlight.getImage();
@@ -206,20 +207,26 @@ public class Chess extends JFrame implements ActionListener {
             if (promotion) {
 
                 ChessPiece deadPiece = (ChessPiece) deathSpace.getClientProperty("type");
-                if (isUserColor(deadPiece)) {
+
+                if (!deadPiece.getColor().equals(toPromote.getColor())) {
+                    return;
+                }
+
                 chessMatch.promotePawn(promotionPosition, toPromote.getColor(), (Character) deathSpace.getClientProperty("promotion"));
                 promotion = false;
 
-                ImageIcon promoted = new ImageIcon(getClass().getResource(toPromote.getSprite()));
+                ImageIcon promoted = new ImageIcon(getClass().getResource("/" + toPromote.getSprite()));
                 Image promoteResize = promoted.getImage();
                 promoteResize = promoteResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
                 Icon resizedPromote = new ImageIcon (promoteResize);
                 deathSpace.setIcon(resizedPromote);
+
+                boardRefresh();
                 toPromote = null;
                 promotionPosition = null;
 
                 promoteMsg.setText("");
-                }
+
             }
         });
 
@@ -248,13 +255,13 @@ public class Chess extends JFrame implements ActionListener {
         Image resize = null;
 
         if (pieceType != null) {
-            icon = new ImageIcon(getClass().getResource(pieceType.getSprite()));
+            icon = new ImageIcon(getClass().getResource("/" + pieceType.getSprite()));
             resize = icon.getImage();
             resize = resize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
             space = new JButton(new ImageIcon(resize));
             space.putClientProperty("type", pieceType);
         } else {
-            icon = new ImageIcon(getClass().getResource("whitespace.png"));
+            icon = new ImageIcon(getClass().getResource("/whitespace.png"));
             resize = icon.getImage();
             resize = resize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
             space = new JButton(new ImageIcon(resize));
@@ -300,7 +307,7 @@ public class Chess extends JFrame implements ActionListener {
 
                                 if (chessMatch.makeMove(currentTurn, new ChessMove(originalPos, target.getPosition()))) {
                                     boardRefresh();
-                                    ImageIcon deathIcon = new ImageIcon(getClass().getResource(target.getSprite()));
+                                    ImageIcon deathIcon = new ImageIcon(getClass().getResource("/" + target.getSprite()));
                                     Image deathResize = deathIcon.getImage();
                                     deathResize = deathResize.getScaledInstance(50, 50, Image.SCALE_SMOOTH);
                                     JButton deathSpace = new JButton(new ImageIcon(deathResize));
@@ -332,10 +339,12 @@ public class Chess extends JFrame implements ActionListener {
                             Position originalPos = originalPiece.getPosition();
 
                             if (chessMatch.makeMove(currentTurn, new ChessMove(originalPos, new Position((int) finalSpace.getClientProperty("row"), (int) finalSpace.getClientProperty("col"))))) {
-                                boardRefresh();
-                                if (isUserColor(originalPiece) && originalPiece instanceof Pawn && ((int) finalSpace.getClientProperty("row") == 0)) {
-                                    checkPromotion(originalPiece, new Position ((int)finalSpace.getClientProperty("row"), (int)finalSpace.getClientProperty("col")));
+                                if (originalPiece instanceof Pawn) {
+                                    if ((int) finalSpace.getClientProperty("row") == 0) {
+                                        checkPromotion(originalPiece, new Position((int) finalSpace.getClientProperty("row"), (int) finalSpace.getClientProperty("col")));
+                                    }
                                 }
+                                boardRefresh();
                                 turn.setText(playerNames.get(chessMatch.getCurrentPlayer()) + "'s Turn");
                             }
                             selected.setBackground(null);
