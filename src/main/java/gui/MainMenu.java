@@ -52,7 +52,7 @@ public class MainMenu extends JFrame {
                 new Chess();          // Chess constructor should setVisible(true)
             } else if (choice == 1) {
                 // Open Tic Tac Toe window
-                new TicTacToe();      // your class already calls setVisible(true)
+                new TicTacToe();      // class already calls setVisible(true)
             }
             // If user closes dialog (choice == -1): do nothing
         });
@@ -82,7 +82,7 @@ public class MainMenu extends JFrame {
         add(panel);
         this.setVisible(true);
 
-        // View Profile:
+        // View Profile
         viewProfileBtn.addActionListener(e -> {
             new ViewProfile(currentUser, db).setVisible(true);
         });
