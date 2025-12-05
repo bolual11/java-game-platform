@@ -4,6 +4,10 @@ import gamelogic.GameStatus;
 import gamelogic.Player;
 import gamelogic.tictactoe.TicTacToeGame;
 import gamelogic.tictactoe.TicTacToeMove;
+import gameplatform.profile_and_authentication.AuthenticationManager;
+import gameplatform.profile_and_authentication.User;
+import gameplatform.profile_and_authentication.UserDatabaseStub;
+import gui.MainMenu;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,6 +17,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TicTacToe extends JFrame implements ActionListener {
+    private final UserDatabaseStub db;
+    private final AuthenticationManager auth;
+    private final User currentUser;
 
     public JPanel board;
     public JButton[][] cells;
@@ -23,7 +30,12 @@ public class TicTacToe extends JFrame implements ActionListener {
     private Player player2;
     private TicTacToeGame game;
 
-    public TicTacToe() {
+    public TicTacToe(UserDatabaseStub db, AuthenticationManager auth, User currentUser) {
+
+        // Chess Game Setup
+        this.db = db;
+        this.auth = auth;
+        this.currentUser = currentUser;
 
         // Frame settings
         this.setSize(1400, 900);
@@ -134,6 +146,25 @@ public class TicTacToe extends JFrame implements ActionListener {
             } else {
                 JOptionPane.showMessageDialog(this, "It is a draw.");
             }
+            JFrame won = new JFrame();
+            won.setLayout(null);
+            won.setSize(200,200);
+            won.setTitle("Return to Menu");
+            JLabel winner1 = new JLabel("Game Over!");
+            winner1.setBounds(60, 20, 100, 50);
+            won.setLocationRelativeTo(null);
+            won.add(winner1);
+            JButton returnMenu = new JButton("Return to Menu");
+            returnMenu.setBounds(20, 55, 150, 30);
+            won.add(returnMenu);
+            returnMenu.addActionListener(event -> {
+                JFrame menu = new MainMenu(auth, db, currentUser);
+                this.dispose();
+                won.dispose();
+            });
+
+
+            won.setVisible(true);
 
             // Disable all cells after game ends
             for (int r = 0; r < 3; r++) {
@@ -155,8 +186,5 @@ public class TicTacToe extends JFrame implements ActionListener {
         }
     }
 
-    // Main method to run it standalone
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(TicTacToe::new);
-    }
+
 }

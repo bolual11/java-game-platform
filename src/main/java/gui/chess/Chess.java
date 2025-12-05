@@ -21,10 +21,10 @@ import java.util.Objects;
 
 public class Chess extends JFrame implements ActionListener {
 
+
     private final UserDatabaseStub db;
     private final AuthenticationManager auth;
     private final User currentUser;
-
     public JPanel board;
     public JButton selected;
     public JPanel wDead;

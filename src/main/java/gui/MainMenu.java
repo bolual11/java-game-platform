@@ -60,7 +60,7 @@ public class MainMenu extends JFrame {
                 this.dispose();// Chess constructor should setVisible(true)
             } else if (choice == 1) {
                 // Open Tic Tac Toe window
-                new TicTacToe();      // class already calls setVisible(true)
+                new TicTacToe(db, auth, currentUser);      // class already calls setVisible(true)
             }
             else{
                 new GoGameGUI();
