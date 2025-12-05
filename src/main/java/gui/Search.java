@@ -27,14 +27,14 @@ public class Search extends JFrame {
         name.setBounds(90, 80, 100, 30);
 
         JLabel email = new JLabel("EMAIL");
-        email.setBounds(340, 80, 70, 30);
+        email.setBounds(320, 80, 70, 30);
 
 
         JLabel nameDisplay = new JLabel("");
         nameDisplay.setBounds(90, 110, 100, 30);
 
         JLabel emailDisplay = new JLabel("");
-        emailDisplay.setBounds(340, 110, 120, 30);
+        emailDisplay.setBounds(320, 110, 150, 30);
 
         this.add(emailDisplay);
         this.add(nameDisplay);
@@ -45,6 +45,10 @@ public class Search extends JFrame {
         searchButton.addActionListener(e -> {
             String username = searchField.getText();
             User user = db.getUserByUsername(username);
+            if (user == null) {
+                // Do nothing
+                return;
+            }
             nameDisplay.setText(user.getUsername());
             emailDisplay.setText(user.getEmail());
         });
