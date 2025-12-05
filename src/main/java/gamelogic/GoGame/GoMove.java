@@ -1,4 +1,6 @@
-package gamelogic;
+package gamelogic.GoGame;
+
+import gamelogic.Move;
 
 public class GoMove extends Move {
     private final int row;
