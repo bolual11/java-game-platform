@@ -14,7 +14,7 @@ public class Main {
        // User user= new User("king", "123456", "king@gmail.com");
         UserDatabaseStub db = new UserDatabaseStub();
         AuthenticationManager auth = new AuthenticationManager(db);
-        //auth.register("queen", "123456", "queen@gmail.com");
+        auth.register("queen", "123456", "queen@gmail.com");
 
         // Search frame = new Search(db);
         // UserDatabaseStub db = new UserDatabaseStub();
