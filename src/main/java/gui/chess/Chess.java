@@ -30,6 +30,7 @@ public class Chess extends JFrame implements ActionListener {
     public JLabel turn;
     public ChessGame chessMatch;
     public boolean promotion = false;
+    public boolean gameComplete = false;
     public ChessPiece toPromote;
     public Position promotionPosition;
     public HashMap<Player, String> playerNames = new HashMap<>();
@@ -182,7 +183,7 @@ public class Chess extends JFrame implements ActionListener {
         }
 
         deathSpace.addActionListener(e -> {
-            if (promotion) {
+            if (promotion && gameComplete) {
 
                 ChessPiece deadPiece = (ChessPiece) deathSpace.getClientProperty("type");
 
@@ -303,6 +304,7 @@ public class Chess extends JFrame implements ActionListener {
                                         } else {
                                             chessMatch.setWinner(players.get(1));
                                         }
+                                        gameComplete = true;
                                         chessMatch.endGame();
                                     }
 
