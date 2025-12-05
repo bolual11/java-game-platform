@@ -110,40 +110,6 @@ public class Chess extends JFrame implements ActionListener {
         }
     }
 
-    public void rotateBoard() {
-
-        for (int row = 0; row < 8; row++) {
-            for (int col = 0; col < 8; col++) {
-
-                int indexOfSpace = row * 8 + col;
-                int indexOfParallel = (8 - row - 1) * 8 + (8 - col - 1);
-
-                if (indexOfSpace < indexOfParallel) {
-                    JButton spaceButton = (JButton) board.getComponent(indexOfSpace);
-                    JButton parallelButton = (JButton) board.getComponent(indexOfParallel);
-
-                    Icon tempSymbol = spaceButton.getIcon();
-                    String tempType = (String) spaceButton.getClientProperty("type");
-
-                    spaceButton.setIcon(parallelButton.getIcon());
-                    spaceButton.putClientProperty("type", parallelButton.getClientProperty("type"));
-
-                    parallelButton.setIcon(tempSymbol);
-                    parallelButton.putClientProperty("type", tempType);
-                }
-            }
-        }
-
-        board.revalidate();
-        board.repaint();
-
-    }
-
-    public JButton getButton(int row, int col) {
-        return (JButton) board.getComponent(row * 8 + col);
-    }
-
-
     public boolean isUserColor(ChessPiece piece) {
         if (chessMatch.getCurrentPlayer() == players.get(0)) {
             return piece.getColor().equals("white");
@@ -152,20 +118,10 @@ public class Chess extends JFrame implements ActionListener {
         }
     }
 
-    public void clearColors() {
-        for (int row = 0; row < 8; row++) {
-            for (int col = 0; col < 8; col++) {
-                JButton boardSpace = (JButton) board.getComponent(row * 8 + col);
-                boardSpace.setBackground(null);
-            }
-        }
-    }
-
     public void highlightMoves(ChessPiece spaceType) {
         ChessPiece originalPiece = (ChessPiece) selected.getClientProperty("type");
         Position originalPos = originalPiece.getPosition();
 
-        clearColors();
         List<Position> possibleMoves = spaceType.moves(spaceType.getPosition(), chessMatch.getPieceBoard());
         for (Position pos: possibleMoves) {
             if (chessMatch.validateMove(new ChessMove(originalPos, pos))) {
