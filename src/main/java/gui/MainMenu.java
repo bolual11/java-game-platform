@@ -35,7 +35,7 @@ public class MainMenu extends JFrame {
 
         joinMatchBtn.addActionListener(e -> {
             String[] options = {"Chess", "Tic Tac Toe"};
-
+            // requested assistance from ChatGPT to debug this segment
             int choice = JOptionPane.showOptionDialog(
                     this,
                     "Which game do you want to play?",
@@ -46,7 +46,7 @@ public class MainMenu extends JFrame {
                     options,
                     options[0]
             );
-
+            // end here
             if (choice == 0) {
                 // Open Chess window
                 new Chess();          // Chess constructor should setVisible(true)
