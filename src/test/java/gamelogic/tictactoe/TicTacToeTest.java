@@ -2,93 +2,128 @@ package gamelogic.tictactoe;
 
 import gamelogic.GameStatus;
 import gamelogic.Player;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 public class TicTacToeTest {
 
-    private static int tests = 0;
-    private static int passed = 0;
+    private Player p1;
+    private Player p2;
+    private TicTacToeGame game;
 
-    private static void check(String name, boolean condition) {
-        tests++;
-        if (condition) {
-            passed++;
-            System.out.println("[PASS] " + name);
-        } else {
-            System.out.println("[FAIL] " + name);
-        }
+    @BeforeEach
+    void setUp() {
+        p1 = new Player();
+        p2 = new Player();
+        game = new TicTacToeGame(null, List.of(p1, p2));
+        game.initializeGame();
     }
 
-    public static void main(String[] args) {
+    @Test
+    void gameStartsInProgress() {
+        assertEquals(GameStatus.IN_PROGRESS, game.getGameStatus(),
+                "Game should be IN_PROGRESS after initializeGame()");
+    }
 
-        Player p1 = new Player();
-        Player p2 = new Player();
+    @Test
+    void currentPlayerIsP1AfterInitialize() {
+        assertSame(p1, game.getCurrentPlayer(),
+                "Current player should be p1 after initializeGame()");
+    }
 
-        TicTacToeGame game = new TicTacToeGame(null, List.of(p1, p2));
-        game.initializeGame();
-
-        // 1. Game starts correctly
-        check("game status is IN_PROGRESS after initialize",
-                game.getGameStatus() == GameStatus.IN_PROGRESS);
-
-        check("current player is p1 after initialize",
-                game.getCurrentPlayer() == p1);
-
-        // 2. validateMove: empty cell inside the board is valid
+    @Test
+    void emptyCellIsValidMove() {
         TicTacToeMove firstPlacement = new TicTacToeMove(0, 0, 'X');
-        boolean validEmptyCell = game.validateMove(firstPlacement);
-        check("empty cell (0,0) is a valid move", validEmptyCell);
+        assertTrue(game.validateMove(firstPlacement),
+                "Empty cell (0,0) should be a valid move");
+    }
 
-        // 3. validateMove: out-of-bounds placement is invalid
+    @Test
+    void outOfBoundsCellIsInvalidMove() {
         TicTacToeMove outOfBoundsPlacement = new TicTacToeMove(-1, 0, 'X');
-        boolean validOutOfBounds = game.validateMove(outOfBoundsPlacement);
-        check("out-of-bounds cell is not a valid move", !validOutOfBounds);
+        assertFalse(game.validateMove(outOfBoundsPlacement),
+                "Out-of-bounds cell should not be a valid move");
+    }
 
-        // 4. makeMove: placing a symbol on an empty cell works
-        boolean placedOk = game.makeMove(p1, firstPlacement);
-        check("placing symbol on empty cell succeeds", placedOk);
+    @Test
+    void placingSymbolOnEmptyCellWorks() {
+        TicTacToeMove firstPlacement = new TicTacToeMove(0, 0, 'X');
+        assertTrue(game.makeMove(p1, firstPlacement),
+                "Placing a symbol on an empty cell should succeed");
 
-        // After placing at (0,0), that cell should no longer be valid
-        boolean canPlaceAgainSameCell = game.validateMove(new TicTacToeMove(0, 0, 'O'));
-        check("cannot place again on an occupied cell", !canPlaceAgainSameCell);
+        // After placing at (0,0), that cell should not be valid anymore
+        TicTacToeMove secondPlacementSameCell = new TicTacToeMove(0, 0, 'O');
+        assertFalse(game.validateMove(secondPlacementSameCell),
+                "Cannot place again on an occupied cell");
+    }
 
-        // 5. Turn switches after a successful placement
-        check("turn switches to p2 after p1's move",
-                game.getCurrentPlayer() == p2);
+    @Test
+    void turnSwitchesAfterValidMove() {
+        TicTacToeMove firstPlacement = new TicTacToeMove(0, 0, 'X');
+        game.makeMove(p1, firstPlacement);
 
-        // 6. Invalid placement (occupied cell) should not change the turn
-        Player beforeInvalid = game.getCurrentPlayer();  // should be p2
-        boolean placedOnTakenCell = game.makeMove(p2, new TicTacToeMove(0, 0, 'O'));
-        check("placing on occupied cell is rejected", !placedOnTakenCell);
-        check("current player stays the same after invalid move",
-                game.getCurrentPlayer() == beforeInvalid);
+        assertSame(p2, game.getCurrentPlayer(),
+                "Turn should switch to p2 after p1's move");
+    }
 
-        // 7. Another valid placement for p2 on a different cell
+    @Test
+    void invalidMoveDoesNotChangeTurn() {
+        TicTacToeMove firstPlacement = new TicTacToeMove(0, 0, 'X');
+        game.makeMove(p1, firstPlacement);
+
+        Player beforeInvalid = game.getCurrentPlayer(); // should be p2
+        boolean placedOnTakenCell = game.makeMove(beforeInvalid, new TicTacToeMove(0, 0, 'O'));
+
+        assertFalse(placedOnTakenCell,
+                "Placing on an occupied cell should be rejected");
+        assertSame(beforeInvalid, game.getCurrentPlayer(),
+                "Current player should stay the same after invalid move");
+    }
+
+    @Test
+    void secondValidPlacementForP2SucceedsAndTurnReturnsToP1() {
+        TicTacToeMove firstPlacement = new TicTacToeMove(0, 0, 'X');
+        game.makeMove(p1, firstPlacement);
+
         boolean secondPlacementOk = game.makeMove(p2, new TicTacToeMove(1, 1, 'O'));
-        check("second valid placement for p2 succeeds", secondPlacementOk);
+        assertTrue(secondPlacementOk,
+                "Second valid placement for p2 should succeed");
 
-        // Now it should be p1's turn again
-        check("turn switches back to p1 after p2's move",
-                game.getCurrentPlayer() == p1);
+        assertSame(p1, game.getCurrentPlayer(),
+                "Turn should switch back to p1 after p2's move");
+    }
 
-        // 8. Winner should still be null (we are not testing win logic here)
-        check("winner is null when no win has occurred",
-                game.getWinner() == null);
+    @Test
+    void winnerIsNullWhenNoWinHasOccurred() {
+        TicTacToeMove firstPlacement = new TicTacToeMove(0, 0, 'X');
+        game.makeMove(p1, firstPlacement);
 
-        // 9. initializeGame should reset state
+        TicTacToeMove secondPlacement = new TicTacToeMove(1, 1, 'O');
+        game.makeMove(p2, secondPlacement);
+
+        assertNull(game.getWinner(),
+                "Winner should be null when no win has occurred");
+    }
+
+    @Test
+    void initializeGameResetsState() {
+        // Make a couple of moves first
+        game.makeMove(p1, new TicTacToeMove(0, 0, 'X'));
+        game.makeMove(p2, new TicTacToeMove(1, 1, 'O'));
+
         game.initializeGame();
-        check("game status is IN_PROGRESS after re-initialize",
-                game.getGameStatus() == GameStatus.IN_PROGRESS);
-        check("winner is cleared after re-initialize",
-                game.getWinner() == null);
-        check("current player reset to p1 after re-initialize",
-                game.getCurrentPlayer() == p1);
-        check("winning line is empty after re-initialize",
-                game.getWinningLine().isEmpty());
 
-        System.out.println();
-        System.out.println("=== RESULT: " + passed + " / " + tests + " tests passed ===");
+        assertEquals(GameStatus.IN_PROGRESS, game.getGameStatus(),
+                "Game status should be IN_PROGRESS after re-initialize");
+        assertNull(game.getWinner(),
+                "Winner should be cleared after re-initialize");
+        assertSame(p1, game.getCurrentPlayer(),
+                "Current player should reset to p1 after re-initialize");
+        assertTrue(game.getWinningLine().isEmpty(),
+                "Winning line should be empty after re-initialize");
     }
 }
-
