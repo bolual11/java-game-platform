@@ -2,8 +2,12 @@ package gui.chess;
 
 import gamelogic.Player;
 import gamelogic.chess.*;
+import gameplatform.profile_and_authentication.AuthenticationManager;
 import gameplatform.profile_and_authentication.User;
+import gameplatform.profile_and_authentication.UserDatabaseStub;
 import gameplatform.profile_and_authentication.UserProfile;
+import gui.MainMenu;
+import gui.myFrame;
 import matchmaking.GameType;
 import matchmaking.Match;
 
@@ -16,6 +20,10 @@ import java.util.List;
 import java.util.Objects;
 
 public class Chess extends JFrame implements ActionListener {
+
+    private final UserDatabaseStub db;
+    private final AuthenticationManager auth;
+    private final User currentUser;
 
     public JPanel board;
     public JButton selected;
@@ -35,7 +43,11 @@ public class Chess extends JFrame implements ActionListener {
     public Position promotionPosition;
     public HashMap<Player, String> playerNames = new HashMap<>();
 
-    public Chess() {
+    public Chess(UserDatabaseStub db, AuthenticationManager auth, User currentUser) {
+
+        this.db = db;
+        this.auth = auth;
+        this.currentUser = currentUser;
 
         Player white = new Player();
         Player black = new Player();
@@ -301,11 +313,31 @@ public class Chess extends JFrame implements ActionListener {
                                     if (target instanceof King) {
                                         if (target.getColor().equals("white")) {
                                             chessMatch.setWinner(players.get(0));
+
                                         } else {
                                             chessMatch.setWinner(players.get(1));
                                         }
                                         gameComplete = true;
-                                        chessMatch.endGame();
+                                        JFrame won = new JFrame();
+                                        won.setLayout(null);
+                                        won.setSize(200,200);
+                                        won.setTitle("Return to Menu");
+                                        JLabel winner = new JLabel("Game Over!");
+                                        winner.setBounds(60, 20, 100, 50);
+                                        won.setLocationRelativeTo(null);
+                                        won.add(winner);
+                                        JButton returnMenu = new JButton("Return to Menu");
+                                        returnMenu.setBounds(20, 55, 150, 30);
+                                        won.add(returnMenu);
+                                        returnMenu.addActionListener(event -> {
+                                            JFrame menu = new MainMenu(auth, db, currentUser);
+                                            this.dispose();
+                                            won.dispose();
+                                            chessMatch.endGame();
+                                        });
+
+
+                                        won.setVisible(true);
                                     }
 
                                     if (originalPiece instanceof Pawn && promotionAvailable(originalPiece.getColor())) {
