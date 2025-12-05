@@ -4,6 +4,7 @@ import gameplatform.profile_and_authentication.AuthenticationManager;
 import gameplatform.profile_and_authentication.UserDatabaseStub;
 import gameplatform.profile_and_authentication.User;
 //import gui.chess.Chess;
+import gui.Go.GoGameGUI;
 import gui.chess.Chess;
 import gui.tictactoe.TicTacToe;
 
@@ -34,7 +35,7 @@ public class MainMenu extends JFrame {
         JButton joinMatchBtn = new JButton("Join Match");
 
         joinMatchBtn.addActionListener(e -> {
-            String[] options = {"Chess", "Tic Tac Toe"};
+            String[] options = {"Chess", "Tic Tac Toe", "Go Game"};
 
             int choice = JOptionPane.showOptionDialog(
                     this,
@@ -53,6 +54,9 @@ public class MainMenu extends JFrame {
             } else if (choice == 1) {
                 // Open Tic Tac Toe window
                 new TicTacToe();      // class already calls setVisible(true)
+            }
+            else{
+                new GoGameGUI();
             }
             // If user closes dialog (choice == -1): do nothing
         });
