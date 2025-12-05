@@ -13,9 +13,7 @@ import java.awt.event.ActionListener;
 
 // For login screen
 public class myFrame extends JFrame implements ActionListener {
-    public static UserDatabaseStub db = new UserDatabaseStub();
-    public static AuthenticationManager authManager = new AuthenticationManager(db);
-    public myFrame(){
+    public myFrame(AuthenticationManager authManager, UserDatabaseStub db){
 
 
 
@@ -139,7 +137,6 @@ public class myFrame extends JFrame implements ActionListener {
 
                 } catch (IllegalArgumentException ex) {
 
-                    // If an exception is thrown -> show the error message
                     messageLabel.setForeground(Color.RED);
                     messageLabel.setText(ex.getMessage());
                 }
