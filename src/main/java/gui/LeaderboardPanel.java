@@ -4,6 +4,8 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
+// https://coderanch.com/t/336920/java/implement-table-model-JTable
+
 public class LeaderboardPanel extends JPanel {
 
     private JTable table;

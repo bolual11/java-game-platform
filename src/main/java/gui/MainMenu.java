@@ -12,6 +12,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Objects;
 
+
+// https://stackoverflow.com/questions/65331751/how-do-i-add-a-button-listener-in-java
+// https://softwareengineering.stackexchange.com/questions/317495/when-should-i-extend-a-java-swing-class
+// https://www.quora.com/What-is-the-difference-between-ActionListener-and-ItemListener-in-java-For-which-components-do-they-used
+
+
 // For everything other than login screen
 // NEed to link to myFrame
 public class MainMenu extends JFrame {
