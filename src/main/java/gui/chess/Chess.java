@@ -25,23 +25,23 @@ public class Chess extends JFrame implements ActionListener {
     private final UserDatabaseStub db;
     private final AuthenticationManager auth;
     private final User currentUser;
-    public JPanel board;
-    public JButton selected;
-    public JPanel wDead;
-    public JPanel bDead;
-    public JLabel currentPiece;
-    public List<Player> players;
-    public JLabel promoteMsg;
-    public Player playerOne;
-    public Player playerTwo;
-    public Player currentTurn;
-    public JLabel turn;
-    public ChessGame chessMatch;
-    public boolean promotion = false;
-    public boolean gameComplete = false;
-    public ChessPiece toPromote;
-    public Position promotionPosition;
-    public HashMap<Player, String> playerNames = new HashMap<>();
+    private JPanel board;
+    private JButton selected;
+    private JPanel wDead;
+    private JPanel bDead;
+    private JLabel currentPiece;
+    private List<Player> players;
+    private JLabel promoteMsg;
+    private Player playerOne;
+    private Player playerTwo;
+    private Player currentTurn;
+    private JLabel turn;
+    private ChessGame chessMatch;
+    private boolean promotion = false;
+    private boolean gameComplete = false;
+    private ChessPiece toPromote;
+    private Position promotionPosition;
+    private HashMap<Player, String> playerNames = new HashMap<>();
 
     public Chess(UserDatabaseStub db, AuthenticationManager auth, User currentUser) {
 
@@ -440,7 +440,7 @@ public class Chess extends JFrame implements ActionListener {
             }
         });
 
-        // after setting all the things the piece/buttonc can do, add it to the board
+        // after setting all the things the piece/button can do, add it to the board
         board.add(space);
     }
 
