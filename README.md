@@ -1,4 +1,5 @@
 # SENG-Project
+## SENG 300 team project, University of Calgary, Fall 2025. **My part**: built the login, main menu, profile and leaderboard screens, and helped deliver core features.
 
 
 ## Description
